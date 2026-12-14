@@ -1,0 +1,46 @@
+{
+  "zh": {
+    "home": {
+      "start": "从「看见自己」开始",
+      "talk": "今天想先说两句",
+      "stepsLabel": "三个入口",
+      "go": "进去看看",
+      "letterLabel": "MIND BRIDGE",
+      "serial": "№ 01",
+      "letterNote": "你写下一封信，桥那边回你一封信。\n报告是回信，小桥的话是回信，\n那张写着真人渠道的笺，也是回信。",
+      "memory": {
+        "label": "这台设备上的记录",
+        "heading": "上次到这里，是{date}。",
+        "report": "最近一份报告",
+        "dimensionsTriggered": "{count} 个维度达到了建议求助",
+        "belowThreshold": "四个维度都在建议求助线以下",
+        "localOnly": "仅存本机",
+        "chat": "未写完的信",
+        "messageCount": "{count} 条"
+      },
+      "principlesLabel": "产品边界"
+    }
+  },
+  "en": {
+    "home": {
+      "start": "Start by noticing yourself",
+      "talk": "Say a little today",
+      "stepsLabel": "Three ways in",
+      "go": "Explore",
+      "letterLabel": "MIND BRIDGE",
+      "serial": "No. 01",
+      "letterNote": "You write a letter, and the other side writes back.\nThe report is a reply, Xiaoqiao's words are a reply,\nand the note with real human support is a reply too.",
+      "memory": {
+        "label": "Records on this device",
+        "heading": "You were last here on {date}.",
+        "report": "Latest report",
+        "dimensionsTriggered": "{count} dimensions are in the range where support is recommended",
+        "belowThreshold": "All four dimensions are below the support threshold",
+        "localOnly": "Stored only on this device",
+        "chat": "Unfinished letter",
+        "messageCount": "{count} messages"
+      },
+      "principlesLabel": "Product boundaries"
+    }
+  }
+}

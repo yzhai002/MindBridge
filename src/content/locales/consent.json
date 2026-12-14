@@ -1,0 +1,40 @@
+{
+  "zh": {
+    "dialog": {
+      "close": "关闭"
+    },
+    "consent": {
+      "title": "知情同意（使用前请读一遍）",
+      "items": [
+        "我知道这是一个自我觉察工具，不是诊断，也不是治疗。",
+        "我知道我的答案和对话只保存在这台设备上，清理浏览器数据就会消失。",
+        "我知道在对话里写的文字会被发送给云端模型用于生成回复。",
+        "我知道当出现自伤、自杀或伤害他人的表达时，平台不会让 AI 接话，而是直接给出真人求助渠道。",
+        "如果我是未成年人，我已知会家长或监护人这个平台的用途与边界。",
+        "我真的很难受的时候，我知道可以直接拨打 12356 或 12355，或去校内心理辅导室。"
+      ],
+      "check": "我逐条读完了上面这些，知道心桥能做什么、不能做什么。",
+      "cancel": "先不",
+      "accept": "我读过了，继续"
+    }
+  },
+  "en": {
+    "dialog": {
+      "close": "Close"
+    },
+    "consent": {
+      "title": "Informed consent (please read before use)",
+      "items": [
+        "I understand this is a self-awareness tool, not a diagnosis or treatment.",
+        "I understand my answers and letters are stored only on this device and disappear when browser data is cleared.",
+        "I understand that text I write in a conversation is sent to a cloud model to generate a reply.",
+        "I understand that expressions of self-harm, suicide or harm to others stop the AI conversation and show direct routes to human support.",
+        "If I am a minor, I have told a parent or guardian the purpose and limits of this platform.",
+        "When I feel overwhelmed, I know I can call 12356 or 12355 directly, or visit the school counseling room."
+      ],
+      "check": "I have read each point above and understand what MindBridge can and cannot do.",
+      "cancel": "Not yet",
+      "accept": "I have read this; continue"
+    }
+  }
+}

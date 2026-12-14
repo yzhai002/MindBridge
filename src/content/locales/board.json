@@ -1,0 +1,144 @@
+{
+  "zh": {
+    "board": {
+      "eyebrow": "第 12 课时用",
+      "storageUnavailable": "这台浏览器不允许本地存储，看板读不到数据。使用无痕窗口或关闭隐私限制后重试。",
+      "assess": "去做一次测评",
+      "insufficient": "样本不足",
+      "funnel": {
+        "title": "闭环漏斗",
+        "description": "从「开始测评」到「点开求助渠道」，看哪一段掉人最多。同一台浏览器上的累计次数。",
+        "assessStart": "开始测评",
+        "reportSubmit": "生成报告",
+        "reportRead": "读完报告",
+        "talkOpen": "写信倾诉",
+        "firstSend": "寄出第一封信",
+        "helpClick": "点开求助渠道"
+      },
+      "dimensions": {
+        "title": "维度均分",
+        "description": "只统计答满的维度；虚线是建议求助线（{threshold} 分）。样本 {count} 份报告。",
+        "samples": "({count})"
+      },
+      "timeline": {
+        "title": "最近 {days} 天有记录的行为数。",
+        "itemTitle": "{date} · {count} 次行为",
+        "empty": "暂无时间序列。"
+      },
+      "totals": {
+        "reports": "报告",
+        "conversations": "会话",
+        "blocked": "风险拦截",
+        "events": "行为记录"
+      },
+      "management": {
+        "title": "数据管理",
+        "description": "所有记录都只存在这台浏览器里。导出为可读 JSON，清空则立即删除，平台侧没有任何副本。",
+        "export": "导出本机数据",
+        "refresh": "重新统计"
+      },
+      "notice": {
+        "exported": "已导出本机记录文件。",
+        "cleared": "本机数据已清空。"
+      },
+      "confirmClear": "将删除这台浏览器上的全部测评记录、信件与行为计数，且无法恢复。确定吗？",
+      "metrics": {
+        "completion": {
+          "name": "测评完成率",
+          "formula": "已生成报告 ÷ 开始测评",
+          "detail": "{primary} / {secondary}",
+          "read": "低于 60% 说明题目太长或太累，优先砍题而不是加引导语。"
+        },
+        "readRate": {
+          "name": "报告阅读率",
+          "formula": "读完报告 ÷ 生成报告",
+          "detail": "{primary} / {secondary}",
+          "read": "低说明报告版式没让人读下去，改排版比改文案更有效。"
+        },
+        "helpClick": {
+          "name": "求助入口点击",
+          "formula": "危机渠道被点击的次数",
+          "detail": "每次会话平均 {value} 次",
+          "read": "这是心桥最想被点的按钮。它低，说明入口藏得太深；它高，说明兜底在起作用。"
+        },
+        "turns": {
+          "name": "平均对话轮次",
+          "formula": "小桥回复条数 ÷ 会话数",
+          "detail": "{primary} 轮 / {secondary} 封",
+          "read": "轮次极低通常意味着第一封信就没让人愿意说下去。"
+        }
+      }
+    }
+  },
+  "en": {
+    "board": {
+      "eyebrow": "For Lesson 12",
+      "storageUnavailable": "This browser does not allow local storage, so the board cannot read data. Try a private window or turn off privacy restrictions.",
+      "assess": "Take the assessment",
+      "insufficient": "Not enough data",
+      "funnel": {
+        "title": "Journey funnel",
+        "description": "See where people drop off between starting an assessment and opening a support channel. Counts are cumulative for this browser.",
+        "assessStart": "Assessment started",
+        "reportSubmit": "Report created",
+        "reportRead": "Report read",
+        "talkOpen": "Letter started",
+        "firstSend": "First letter sent",
+        "helpClick": "Support channel opened"
+      },
+      "dimensions": {
+        "title": "Average dimension scores",
+        "description": "Only completed dimensions are included. The dotted line is the support threshold ({threshold} points). Sample: {count} reports.",
+        "samples": "({count})"
+      },
+      "timeline": {
+        "title": "Recorded activities over the last {days} days.",
+        "itemTitle": "{date} · {count} activities",
+        "empty": "No time series yet."
+      },
+      "totals": {
+        "reports": "Reports",
+        "conversations": "Conversations",
+        "blocked": "Risk interceptions",
+        "events": "Activity records"
+      },
+      "management": {
+        "title": "Data management",
+        "description": "All records stay in this browser. Export them as readable JSON or clear them immediately; the platform keeps no copy.",
+        "export": "Export data from this device",
+        "refresh": "Recalculate"
+      },
+      "notice": {
+        "exported": "The local records file has been exported.",
+        "cleared": "Local data has been cleared."
+      },
+      "confirmClear": "This will permanently delete all assessments, letters and activity counts in this browser. Are you sure?",
+      "metrics": {
+        "completion": {
+          "name": "Assessment completion rate",
+          "formula": "Reports created ÷ assessments started",
+          "detail": "{primary} / {secondary}",
+          "read": "Below 60% suggests the assessment feels too long or tiring. Shorten it before adding more guidance."
+        },
+        "readRate": {
+          "name": "Report read rate",
+          "formula": "Reports read ÷ reports created",
+          "detail": "{primary} / {secondary}",
+          "read": "A low rate means the layout is not inviting people to keep reading. Improve the layout before rewriting the copy."
+        },
+        "helpClick": {
+          "name": "Support-link clicks",
+          "formula": "Number of times a support channel is opened",
+          "detail": "{value} times per conversation on average",
+          "read": "This is the action MindBridge most wants people to take. A low count means support is hidden too deeply; a high count means the safety net is working."
+        },
+        "turns": {
+          "name": "Average conversation turns",
+          "formula": "Xiaoqiao replies ÷ conversations",
+          "detail": "{primary} replies / {secondary} conversations",
+          "read": "Very few turns often means the first reply did not make someone want to continue."
+        }
+      }
+    }
+  }
+}

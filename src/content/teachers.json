@@ -1,0 +1,98 @@
+{
+  "notice": "以下条目全部为教学演示数据，不对应真实个人。上线前必须替换为学校官方名单或持证人员，并附资质核实记录；来源未核实的条目不得进入推荐结果。",
+  "tags": [
+    { "id": "anxiety", "name": "焦虑与紧张", "dimensions": ["mood", "stress"] },
+    { "id": "study", "name": "学业压力", "dimensions": ["stress"] },
+    { "id": "mood", "name": "情绪低落", "dimensions": ["mood"] },
+    { "id": "sleep", "name": "睡眠与作息", "dimensions": ["sleep"] },
+    { "id": "peer", "name": "同伴关系", "dimensions": ["peer"] },
+    { "id": "family", "name": "家庭沟通", "dimensions": ["peer", "stress"] },
+    { "id": "identity", "name": "自我认同", "dimensions": ["mood"] },
+    { "id": "crisis", "name": "危机与紧急支持", "dimensions": [] }
+  ],
+  "matching": {
+    "rule": "推荐分 = 命中擅长标签数 × 10 + 有可匿名预约方式 +5 + 服务形式为线下 +3。危机类标签不参与排序，求助渠道永远置顶。",
+    "explain": "匹配是透明规则，不是黑盒算法：每条推荐理由都能指出「因为你勾了哪个标签、因为 TA 擅长哪个标签」。",
+    "minEvidence": "至少命中 1 个擅长标签才进入推荐；无命中时展示全部条目并按预约便利度排序，同时说明「没有更匹配的了，而不是没有可选的」。"
+  },
+  "entries": [
+    {
+      "id": "t01",
+      "name": "演示 · 校内心理辅导室 值班教师 A",
+      "org": "本校学生发展中心",
+      "qualification": "教师资格证 + 学校心理辅导岗位",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["study", "peer", "mood"],
+      "formats": ["in-person"],
+      "booking": "到辅导室门口看值班表，或请班主任转达",
+      "anonymous": true,
+      "note": "可以先写纸条说明想聊什么，第一次见面不必当面开口。",
+      "cost": "免费"
+    },
+    {
+      "id": "t02",
+      "name": "演示 · 国家注册心理师 B",
+      "org": "市青少年心理健康服务中心",
+      "qualification": "注册心理师（演示字段，需附证书编号与核实日期）",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["anxiety", "mood", "identity"],
+      "formats": ["in-person", "video"],
+      "booking": "中心公众号预约，首次评估 50 分钟",
+      "anonymous": false,
+      "note": "适合持续性的情绪困扰，通常需要 2—3 次以上会谈。",
+      "cost": "公益时段免费，其他时段按中心标准"
+    },
+    {
+      "id": "t03",
+      "name": "演示 · 学校心理老师 C",
+      "org": "本校高一年级组",
+      "qualification": "心理健康教育教师资格",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["study", "family", "sleep"],
+      "formats": ["in-person"],
+      "booking": "每周三、五午休在辅导室，可直接去",
+      "anonymous": true,
+      "note": "熟悉年级节奏，能帮你和任课老师沟通调整安排。",
+      "cost": "免费"
+    },
+    {
+      "id": "t04",
+      "name": "演示 · 睡眠与作息门诊 D",
+      "org": "市属医院临床心理科（演示条目）",
+      "qualification": "执业医师，临床心理专业",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["sleep", "anxiety"],
+      "formats": ["in-person"],
+      "booking": "医院挂号平台预约，需实名",
+      "anonymous": false,
+      "note": "如果入睡困难持续超过一个月并影响白天状态，这类门诊更合适。涉及诊断与用药由医生面诊决定，本平台不做建议。",
+      "cost": "按医院收费标准"
+    },
+    {
+      "id": "t05",
+      "name": "演示 · 同伴支持小组 E",
+      "org": "本校心理社团",
+      "qualification": "由持证教师督导的学生互助团体",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["peer", "identity"],
+      "formats": ["group"],
+      "booking": "学期初社团招新时报名",
+      "anonymous": true,
+      "note": "不是咨询，是同龄人互助。适合「不想找大人说」的阶段，但遇到严重困扰仍需转给老师或医生。",
+      "cost": "免费"
+    },
+    {
+      "id": "t06",
+      "name": "演示 · 家庭沟通指导 F",
+      "org": "市家庭教育指导中心",
+      "qualification": "家庭教育指导师（演示字段）",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["family", "study"],
+      "formats": ["in-person", "phone"],
+      "booking": "中心电话预约，可由学生本人或家长发起",
+      "anonymous": false,
+      "note": "当压力主要来自家里的期待时，只调整自己往往不够，需要把家长一起拉进来。",
+      "cost": "公益免费"
+    }
+  ]
+}

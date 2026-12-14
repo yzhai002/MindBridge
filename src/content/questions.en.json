@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Four-dimension emotional self-check",
+    "version": "0.1 · Demonstration scoring",
+    "status": "The question bank contains teaching-demo material. Each item must pass content review for clarity, neutrality, and a single meaning before finalization.",
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "labels": ["Not at all", "A little", "Not sure", "Mostly", "Very much"]
+    },
+    "method": "Each dimension is measured independently with 5 items on a five-point Likert scale (higher scores mean more distress). A dimension score is the sum of its 5 items (5–25). The four dimensions are scored separately; no item is reused, and there is no overall score."
+  },
+  "dimensions": [
+    {
+      "id": "mood",
+      "name": "Emotional state",
+      "short": "Mood",
+      "question": "My overall emotional state over the past two weeks.",
+      "items": [
+        { "id": "mood-1", "text": "I have felt down or unable to get motivated." },
+        { "id": "mood-2", "text": "Small things have made me irritable or angry." },
+        { "id": "mood-3", "text": "I have lost interest in studying or things I usually enjoy." },
+        { "id": "mood-4", "text": "I have often felt tense or worried without a clear reason." },
+        { "id": "mood-5", "text": "I have felt that I am not doing enough and blamed myself for it." }
+      ]
+    },
+    {
+      "id": "stress",
+      "name": "Academic pressure",
+      "short": "Study",
+      "question": "The pressure schoolwork has placed on me over the past month.",
+      "items": [
+        { "id": "stress-1", "text": "Schoolwork and exams have felt overwhelming." },
+        { "id": "stress-2", "text": "I have worried that my grades would not meet my parents' or teachers' expectations." },
+        { "id": "stress-3", "text": "Thinking about school or exams has made me feel distressed." },
+        { "id": "stress-4", "text": "When my study plan is disrupted, I find it hard to calm down." },
+        { "id": "stress-5", "text": "I have always felt short on time and constantly rushed to keep up." }
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep and routine",
+      "short": "Sleep",
+      "question": "My sleep and daily routine over the past two weeks.",
+      "items": [
+        { "id": "sleep-1", "text": "I have struggled to fall asleep after lying in bed for more than half an hour." },
+        { "id": "sleep-2", "text": "I have woken during the night and found it hard to fall back asleep." },
+        { "id": "sleep-3", "text": "Getting up in the morning has been difficult, and I have often felt tired during the day." },
+        { "id": "sleep-4", "text": "I have slept at least one hour less than my body needed." },
+        { "id": "sleep-5", "text": "My routine has been irregular, and I have relied on long weekend lie-ins to catch up." }
+      ]
+    },
+    {
+      "id": "peer",
+      "name": "Peer relationships",
+      "short": "Peers",
+      "question": "How I have felt around classmates and friends over the past month.",
+      "items": [
+        { "id": "peer-1", "text": "At school, I have struggled to find someone I can talk to honestly." },
+        { "id": "peer-2", "text": "I have worried that classmates dislike or exclude me." },
+        { "id": "peer-3", "text": "After a conflict with a classmate, I have not known how to repair the relationship." },
+        { "id": "peer-4", "text": "In groups, I have often felt isolated or overlooked." },
+        { "id": "peer-5", "text": "I have cared a lot about what others think, and this has often left me exhausted." }
+      ]
+    }
+  ]
+}

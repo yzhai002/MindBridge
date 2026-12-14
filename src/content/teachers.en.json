@@ -1,0 +1,98 @@
+{
+  "notice": "Every entry below is fictional teaching data and does not represent a real person. Before launch, replace these entries with official school listings or credentialed professionals and include verification records. Entries from unverified sources must not appear in recommendations.",
+  "tags": [
+    { "id": "anxiety", "name": "Anxiety and tension", "dimensions": ["mood", "stress"] },
+    { "id": "study", "name": "Academic pressure", "dimensions": ["stress"] },
+    { "id": "mood", "name": "Low mood", "dimensions": ["mood"] },
+    { "id": "sleep", "name": "Sleep and routine", "dimensions": ["sleep"] },
+    { "id": "peer", "name": "Peer relationships", "dimensions": ["peer"] },
+    { "id": "family", "name": "Family communication", "dimensions": ["peer", "stress"] },
+    { "id": "identity", "name": "Identity", "dimensions": ["mood"] },
+    { "id": "crisis", "name": "Crisis and urgent support", "dimensions": [] }
+  ],
+  "matching": {
+    "rule": "Match score = matching specialty tags × 10 + anonymous booking available +5 + in-person service +3. Crisis tags do not affect ranking, and crisis support channels are always pinned.",
+    "explain": "Matching is a transparent rule, not a black-box algorithm. Every recommendation explains which tag you selected and which of the person's specialties it matches.",
+    "minEvidence": "At least one specialty tag must match for an entry to appear as a recommendation. With no matches, all entries are shown by ease of booking, with a note that there are no closer matches rather than no options."
+  },
+  "entries": [
+    {
+      "id": "t01",
+      "name": "Demo · School counseling room duty teacher A",
+      "org": "School Student Development Center",
+      "qualification": "Teaching license + school counseling role",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["study", "peer", "mood"],
+      "formats": ["in-person"],
+      "booking": "Check the duty roster outside the counseling room or ask your class teacher to pass on a message",
+      "anonymous": true,
+      "note": "You can start with a note about what you want to discuss. You do not have to speak in person at the first meeting.",
+      "cost": "Free"
+    },
+    {
+      "id": "t02",
+      "name": "Demo · Nationally registered counselor B",
+      "org": "Municipal Youth Mental Health Service Center",
+      "qualification": "Registered counselor (demo field; certificate number and verification date required)",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["anxiety", "mood", "identity"],
+      "formats": ["in-person", "video"],
+      "booking": "Book through the center's official account; first assessment is 50 minutes",
+      "anonymous": false,
+      "note": "Suitable for persistent emotional distress; usually requires two or more sessions.",
+      "cost": "Free during subsidized hours; other hours follow the center's rates"
+    },
+    {
+      "id": "t03",
+      "name": "Demo · School counselor C",
+      "org": "Grade 10 teaching team",
+      "qualification": "Teaching license in mental health education",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["study", "family", "sleep"],
+      "formats": ["in-person"],
+      "booking": "Available in the counseling room during Wednesday and Friday lunch breaks; visit directly",
+      "anonymous": true,
+      "note": "Knows the pace of the school year and can help you discuss schedule adjustments with subject teachers.",
+      "cost": "Free"
+    },
+    {
+      "id": "t04",
+      "name": "Demo · Sleep and routine clinic D",
+      "org": "Municipal hospital clinical psychology department (demo entry)",
+      "qualification": "Practicing physician specializing in clinical psychology",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["sleep", "anxiety"],
+      "formats": ["in-person"],
+      "booking": "Book through the hospital registration platform; real name required",
+      "anonymous": false,
+      "note": "If difficulty falling asleep has lasted more than a month and affects your daytime functioning, this kind of clinic may be more appropriate. Diagnosis and medication are decided by a doctor in person; this platform does not advise on them.",
+      "cost": "Hospital rates apply"
+    },
+    {
+      "id": "t05",
+      "name": "Demo · Peer support group E",
+      "org": "School psychology club",
+      "qualification": "Student mutual-support group supervised by a credentialed teacher",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["peer", "identity"],
+      "formats": ["group"],
+      "booking": "Sign up during the club recruitment period at the start of the semester",
+      "anonymous": true,
+      "note": "This is peer support, not counseling. It can help if you do not want to talk to an adult yet, but serious distress still needs a teacher or doctor.",
+      "cost": "Free"
+    },
+    {
+      "id": "t06",
+      "name": "Demo · Family communication guidance F",
+      "org": "Municipal Family Education Guidance Center",
+      "qualification": "Family education counselor (demo field)",
+      "verification": { "status": "pending", "date": null, "source": null },
+      "tags": ["family", "study"],
+      "formats": ["in-person", "phone"],
+      "booking": "Book by phone; the student or a parent can make the request",
+      "anonymous": false,
+      "note": "When pressure mainly comes from family expectations, changing yourself alone may not be enough. A parent may need to join the conversation.",
+      "cost": "Free"
+    }
+  ]
+}

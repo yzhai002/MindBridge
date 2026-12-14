@@ -1,0 +1,62 @@
+{
+  "zh": {
+    "brand": { "home": "心桥 MindBridge，回到首页" },
+    "nav": {
+      "label": "主导航",
+      "home": "桥",
+      "assess": "看见自己",
+      "talk": "被陪伴",
+      "teachers": "找到人",
+      "board": "数据",
+      "about": "关于"
+    },
+    "settings": {
+      "open": "打开声音、语言与显示设置",
+      "title": "设置",
+      "language": "界面语言",
+      "display": "声音与显示",
+      "sound": "打字机械音",
+      "volume": "音量",
+      "reducedMotion": "减少动态效果",
+      "paper": "信纸",
+      "usePaper": "使用",
+      "note": "默认静音。声音只在你的浏览器里生成，不上传任何数据。语言选择会保存在这台设备上。",
+      "done": "好了"
+    },
+    "themes": {
+      "garden": "花园雾蓝",
+      "cream": "奶油花笺",
+      "moon": "月光信纸"
+    }
+  },
+  "en": {
+    "brand": { "home": "MindBridge, return home" },
+    "nav": {
+      "label": "Main navigation",
+      "home": "Bridge",
+      "assess": "Notice",
+      "talk": "Be heard",
+      "teachers": "Connect",
+      "board": "Insights",
+      "about": "About"
+    },
+    "settings": {
+      "open": "Open sound, language and display settings",
+      "title": "Settings",
+      "language": "Interface language",
+      "display": "Sound & display",
+      "sound": "Typewriter sounds",
+      "volume": "Volume",
+      "reducedMotion": "Reduce motion",
+      "paper": "Paper",
+      "usePaper": "Use",
+      "note": "Sound is off by default and generated only in your browser. No audio is uploaded. Your language choice is saved on this device.",
+      "done": "Done"
+    },
+    "themes": {
+      "garden": "Garden mist",
+      "cream": "Cream blossom",
+      "moon": "Moonlight"
+    }
+  }
+}

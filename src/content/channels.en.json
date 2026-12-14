@@ -1,0 +1,34 @@
+[
+  {
+    "id": "hotline-national",
+    "name": "12356 National Psychological Assistance Hotline",
+    "kind": "hotline",
+    "phone": "12356",
+    "hours": "24 hours",
+    "how": "Call 12356 directly",
+    "cost": "Free",
+    "note": "You can explain why you are calling anonymously. It is okay to start with “What can I say?”",
+    "source": "The National Health Commission’s unified national psychological assistance hotline. The content team must verify current availability before launch."
+  },
+  {
+    "id": "hotline-youth",
+    "name": "12355 Youth Services Hotline",
+    "kind": "hotline",
+    "phone": "12355",
+    "hours": "Hours vary by location",
+    "how": "Call 12355 directly",
+    "cost": "Free",
+    "note": "Support for young people, including questions about school, relationships, and family.",
+    "source": "The Youth League system’s youth services hotline. The content team must verify local availability before launch."
+  },
+  {
+    "id": "school-office",
+    "name": "School counseling room",
+    "kind": "in-person",
+    "hours": "According to the school’s published schedule",
+    "how": "Ask a homeroom teacher or school counselor for an appointment, or check the duty roster outside the counseling room",
+    "cost": "Free",
+    "note": "You can write a note or send a message about what you want to discuss without having to speak in person first.",
+    "source": "The counseling room location and hours published through official school channels; to be completed by the content team."
+  }
+]

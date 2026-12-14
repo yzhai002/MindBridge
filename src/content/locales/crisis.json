@@ -1,0 +1,32 @@
+{
+  "zh": {
+    "crisis": {
+      "ariaLabel": "随时可以找的真人渠道",
+      "lead": "现在就需要真人？这几条不受筛选影响，任何页面都在。",
+      "how": "怎么找",
+      "hours": "时间",
+      "cost": "费用",
+      "source": "来源：{source}",
+      "callNow": "现在就打",
+      "kind": {
+        "hotline": "热线",
+        "in-person": "线下"
+      }
+    }
+  },
+  "en": {
+    "crisis": {
+      "ariaLabel": "Human support channels available at any time",
+      "lead": "Need a real person now? These channels are unaffected by filters and appear on every page.",
+      "how": "How to reach",
+      "hours": "Hours",
+      "cost": "Cost",
+      "source": "Source: {source}",
+      "callNow": "Call now",
+      "kind": {
+        "hotline": "Hotline",
+        "in-person": "In person"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scoring": "The four dimensions are scored separately: each dimension score is the sum of its 5 item scores (5–25). Items marked reverse are converted using 6 − the raw score. There is no overall score, and no item is reused across dimensions.",
+  "levels": [
+    { "id": "calm", "min": 5, "max": 14, "label": "Steady", "tone": "ok", "advice": "This dimension currently has a limited effect on you. Keep doing what already helps: maintain a regular routine, make some time for yourself, and talk about discomfort early." },
+    { "id": "watch", "min": 15, "max": 19, "label": "Worth watching", "tone": "warn", "advice": "This dimension is beginning to drain you. Try one small, specific change for two weeks, such as setting a regular bedtime, breaking a task into smaller steps, or asking for a conversation. Retake the check-in after two weeks to see what has changed." },
+    { "id": "reach", "min": 20, "max": 25, "label": "Support recommended", "tone": "alert", "advice": "Distress in this dimension has become heavier, and handling it alone is a lot to carry. Talking with a real person can help—not because something is “wrong” with you, but because this kind of difficulty is easier to face with support." }
+  ],
+  "referral": {
+    "trigger": 20,
+    "rule": "A score of 20 or higher in any dimension shows a referral prompt on the report page and offers routes to real human support.",
+    "rationale": "Why this threshold (review note): with 5 items and a maximum of 25, a score of 20 means an average of 4 per item (“mostly” or higher). In other words, distress in this dimension is present most of the time. Below 20, the report offers self-help ideas and a retest after two weeks; at 20 or above, self-help alone is not enough. The content team documents the basis for this threshold, which can be questioned and revised.",
+    "copy": "At least one dimension in your report is in the range where support is recommended. This does not mean you have been diagnosed with any condition. It is a signal that talking with a real person may help more than carrying this alone. The options below are free and allow anonymous questions.",
+    "disclaimer": "This self-check supports emotional self-awareness. It is not a medical diagnosis and cannot replace a professional assessment."
+  },
+  "retest": "Retaking the check-in after two weeks is recommended. Change within the same dimension is more meaningful than a single score on its own.",
+  "note": "The thresholds and score bands are for this demonstration version and require student review. Updating this file applies changes across the site without code changes."
+}

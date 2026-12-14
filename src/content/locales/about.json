@@ -1,0 +1,108 @@
+{
+  "zh": {
+    "about": {
+      "eyebrow": "诚实底盘",
+      "letterGreeting": "先说清楚，",
+      "letterLabel": "ABOUT MINDBRIDGE",
+      "letterSerial": "№ 00",
+      "export": "导出本机数据备份",
+      "exportNote": "备份为可读 JSON，不含身份信息，请自行保管。",
+      "ai": {
+        "title": "AI 标识",
+        "persona": "人设卡四要素：{name} · 性格：{personality} · 语气：{voice}"
+      },
+      "guardrails": {
+        "title": "安全护栏",
+        "fallback": "{rule}：{copy}",
+        "neverTitle": "AI 不做什么（禁止清单）"
+      },
+      "provenance": {
+        "title": "口径从哪里来",
+        "body": "心桥的规则全部写在可编辑的 JSON 里，改文件就改产品，不需要动代码。每条规则都要能被答辩：",
+        "separator": "：",
+        "questions": "题库",
+        "threshold": "阈值",
+        "thresholdValue": "当前 trigger = {value} 分。",
+        "persona": "人设与提示词",
+        "personaRule": "共情、倾听、不评判、不建议用药、不承诺疗效。",
+        "guardrails": "护栏词表",
+        "guardrailsRule": "三档命中统一按「拦截 + 求助入口」处理，前端与云函数各校验一次。",
+        "matching": "匹配规则"
+      },
+      "redlines": {
+        "rule": "红线",
+        "check": "自查项",
+        "owner": "负责"
+      },
+      "consent": {
+        "accepted": "本机已记录：{date} 已阅读知情同意。",
+        "withdraw": "撤回同意",
+        "notAccepted": "本机尚未记录同意。第一次生成报告或寄出信件时会请你逐条读完。",
+        "withdrawn": "已撤回同意。下次使用时会再次请你确认。",
+        "accept": "我现在就读过并同意"
+      },
+      "channels": {
+        "title": "真人求助渠道",
+        "intro": "这些渠道不参与匹配排序，也不依赖 AI 回复。需要时可以直接使用。",
+        "kind": {
+          "hotline": "热线",
+          "in-person": "线下",
+          "phone": "电话"
+        }
+      }
+    }
+  },
+  "en": {
+    "about": {
+      "eyebrow": "An honest foundation",
+      "letterGreeting": "First, the basics,",
+      "letterLabel": "ABOUT MINDBRIDGE",
+      "letterSerial": "No. 00",
+      "export": "Export a backup from this device",
+      "exportNote": "The backup is readable JSON with no identity information. Keep it safe yourself.",
+      "ai": {
+        "title": "AI labeling",
+        "persona": "Persona card: {name} · Personality: {personality} · Voice: {voice}"
+      },
+      "guardrails": {
+        "title": "Safety guardrails",
+        "fallback": "{rule}: {copy}",
+        "neverTitle": "What the AI will not do (prohibited list)"
+      },
+      "provenance": {
+        "title": "Where the rules come from",
+        "body": "MindBridge's rules live in editable JSON files. Changing a file changes the product without changing code. Every rule must be explainable:",
+        "separator": ": ",
+        "questions": "Question bank",
+        "threshold": "Threshold",
+        "thresholdValue": "Current trigger = {value} points.",
+        "persona": "Persona and prompts",
+        "personaRule": "Empathy, listening, no judgment, no medication advice and no promises of a cure.",
+        "guardrails": "Guardrail word lists",
+        "guardrailsRule": "All three tiers use the same response: block the AI reply and show human support. Both the browser and cloud function check it.",
+        "matching": "Matching rules"
+      },
+      "redlines": {
+        "rule": "Boundary",
+        "check": "Self-check",
+        "owner": "Owner"
+      },
+      "consent": {
+        "accepted": "Recorded on this device: informed consent was read on {date}.",
+        "withdraw": "Withdraw consent",
+        "notAccepted": "Consent is not recorded on this device. Before your first report or letter, you will be asked to read each point.",
+        "withdrawn": "Consent has been withdrawn. You will be asked to confirm again next time.",
+        "accept": "I have read this and agree"
+      },
+      "channels": {
+        "title": "Real human support",
+        "intro": "These channels are not ranked by matching and do not depend on an AI reply. You can use them directly whenever you need to.",
+        "kind": {
+          "hotline": "Hotline",
+          "in-person": "In person",
+          "phone": "Phone"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Feather, Settings2, Check } from 'lucide-react';
+import { THEMES, themeFor } from './config';
+import { CrisisBar } from './components/Crisis';
+import { loadSettings, saveSettings, type Language, type Settings } from './lib/store';
+import { useCopy, useI18n } from './lib/i18n';
+import { sound } from './sound';
+import Home from './pages/Home';
+import Assess from './pages/Assess';
+import Report from './pages/Report';
+import Talk from './pages/Talk';
+import Teachers from './pages/Teachers';
+import About from './pages/About';
+import Board from './pages/Board';
+
+const ROUTES = ['home', 'assess', 'report', 'talk', 'teachers', 'about', 'board'] as const;
+export type Route = (typeof ROUTES)[number];
+
+const NAV: { route: Route; labelKey: string; hash: string }[] = [
+  { route: 'home', labelKey: 'nav.home', hash: '#/' },
+  { route: 'assess', labelKey: 'nav.assess', hash: '#/assess' },
+  { route: 'talk', labelKey: 'nav.talk', hash: '#/talk' },
+  { route: 'teachers', labelKey: 'nav.teachers', hash: '#/teachers' },
+  { route: 'board', labelKey: 'nav.board', hash: '#/board' },
+  { route: 'about', labelKey: 'nav.about', hash: '#/about' },
+];
+
+const routeFromHash = (): Route => {
+  const raw = location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (!raw) return 'home';
+  return (ROUTES as readonly string[]).includes(raw) ? (raw as Route) : 'home';
+};
+
+export default function App() {
+  const [route, setRoute] = useState<Route>(routeFromHash);
+  const [settings, setSettings] = useState<Settings>(loadSettings);
+  const [menu, setMenu] = useState(false);
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const gearRef = useRef<HTMLButtonElement>(null);
+  const { locale, setLanguage, t } = useI18n();
+  const copy = useCopy();
+
+  useEffect(() => {
+    const onHash = () => { setRoute(routeFromHash()); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    sound.settings = settings;
+    if (!settings.sound) sound.mute();
+    saveSettings({ ...settings, language: locale });
+  }, [settings, locale]);
+
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => document.documentElement.classList.toggle('system-reduced', media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!toolsRef.current?.contains(event.target as Node)) setMenu(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMenu(false); gearRef.current?.focus(); }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menu]);
+
+  const reduced = settings.reducedMotion || document.documentElement.classList.contains('system-reduced');
+  const theme = themeFor(settings.paperTheme as never);
+  const changeLanguage = (language: Language) => {
+    setLanguage(language);
+    setSettings(current => ({ ...current, language }));
+  };
+
+  const page = { home: <Home />, assess: <Assess />, report: <Report />, talk: <Talk settings={settings} />, teachers: <Teachers />, about: <About />, board: <Board /> }[route];
+
+  return (
+    <div className={`mb-app${reduced ? ' reduce-motion' : ''}`} lang={locale} style={{ '--paper-accent': theme.accent, '--paper-color': theme.paper } as CSSProperties}>
+      <div className="mb-backdrop" aria-hidden="true" />
+      <header className="mb-header">
+        <a className="mb-brand" href="#/" aria-label={t('brand.home')}>
+          <span className="mb-brand-mark"><Feather size={17} strokeWidth={1.2} /></span>
+          <span className="mb-brand-text"><b>{copy.brand.name}</b><em>{copy.brand.english}</em></span>
+        </a>
+        <nav className="mb-nav" aria-label={t('nav.label')}>
+          {NAV.map(item => (
+            <a key={item.route} href={item.hash} className={route === item.route || (route === 'report' && item.route === 'assess') ? 'active' : ''}>{t(item.labelKey)}</a>
+          ))}
+        </nav>
+        <div className="mb-tools" ref={toolsRef}>
+          <div className="mb-anchor">
+            <button ref={gearRef} type="button" className={`mb-icon${menu ? ' active' : ''}`} aria-label={t('settings.open')} aria-haspopup="dialog" aria-expanded={menu} aria-controls="mindbridge-settings" onClick={() => setMenu(value => !value)}>
+              <Settings2 size={17} />
+            </button>
+            {menu && (
+              <div className="mb-popover" id="mindbridge-settings" role="dialog" aria-label={t('settings.title')}>
+                <div className="mb-language-row">
+                  <span>{t('settings.language')}</span>
+                  <div className="mb-language-switch" role="group" aria-label={t('settings.language')}>
+                    <button type="button" className={locale === 'zh' ? 'active' : ''} aria-pressed={locale === 'zh'} onClick={() => changeLanguage('zh')}>中文</button>
+                    <button type="button" className={locale === 'en' ? 'active' : ''} aria-pressed={locale === 'en'} onClick={() => changeLanguage('en')}>English</button>
+                  </div>
+                </div>
+                <h3>{t('settings.display')}</h3>
+                <label><span>{t('settings.sound')}</span><input type="checkbox" checked={settings.sound} onChange={e => { const next = { ...settings, sound: e.target.checked }; sound.settings = next; setSettings(next); void sound.unlock(); }} /></label>
+                <label className="mb-range"><span>{t('settings.volume')}</span><input aria-label={t('settings.volume')} type="range" min={0} max={1} step={0.05} value={settings.volume} onChange={e => setSettings({ ...settings, volume: Number(e.target.value) })} /></label>
+                <label><span>{t('settings.reducedMotion')}</span><input type="checkbox" checked={settings.reducedMotion} onChange={e => setSettings({ ...settings, reducedMotion: e.target.checked })} /></label>
+                <div className="mb-theme-row">
+                  <span>{t('settings.paper')}</span>
+                  <div>{THEMES.map(item => <button key={item.id} type="button" className={`mb-swatch swatch-${item.id}${settings.paperTheme === item.id ? ' active' : ''}`} aria-label={`${t('settings.usePaper')} ${t(`themes.${item.id}`)}`} title={t(`themes.${item.id}`)} aria-pressed={settings.paperTheme === item.id} onClick={() => setSettings({ ...settings, paperTheme: item.id })} />)}</div>
+                </div>
+                <p>{t('settings.note')}</p>
+                <button type="button" className="mb-close" onClick={() => { setMenu(false); gearRef.current?.focus(); }}><Check size={14} />{t('settings.done')}</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+      <CrisisBar compact />
+      <main className="mb-main">{page}</main>
+      <footer className="mb-footer">
+        <span>{copy.footer.note}</span>
+        <div>{copy.footer.links.map(link => <a key={link.route} href={link.route}>{link.label}</a>)}<span className="mb-edition">{copy.brand.edition}</span></div>
+      </footer>
+    </div>
+  );
+}

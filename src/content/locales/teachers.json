@@ -1,0 +1,72 @@
+{
+  "zh": {
+    "teachers": {
+      "eyebrow": "03 · 找到人",
+      "pinnedLabel": "置顶求助渠道",
+      "filterTitle": "现在最困扰你的是什么",
+      "filterLabel": "问题标签",
+      "filterHint": "最多选 3 个。不选也能看全部——「没选」不等于「没问题」，有时只是还没想好怎么说。",
+      "rulesSummary": "推荐是怎么排出来的",
+      "resultsLabel": "推荐结果",
+      "matchReason": "推荐理由：你选了{tags}，而 TA 的擅长标签里有这些。匹配分 {score}。",
+      "quote": { "open": "「", "close": "」" },
+      "format": "形式",
+      "booking": "怎么约",
+      "cost": "费用",
+      "anonymous": "能否匿名",
+      "anonymousYes": "可以先不透露姓名",
+      "anonymousNo": "需要实名",
+      "formats": {
+        "in-person": "线下",
+        "video": "视频",
+        "phone": "电话",
+        "group": "线下团体"
+      },
+      "source": {
+        "label": "核实记录：",
+        "pending": "演示条目，未做资质核实；上线前必须替换为学校官方名单或持证人员，并附核实日期与来源。",
+        "verified": "已核实 · {date}",
+        "verifiedWithSource": "已核实 · {date} · {source}",
+        "dateUnavailable": "日期待补"
+      },
+      "assessFirst": "先做一次测评，让推荐有依据",
+      "talkFirst": "还想先跟小桥说两句",
+      "listingRule": "条目收录底线：仅收录学校官方名单或持证人员。"
+    }
+  },
+  "en": {
+    "teachers": {
+      "eyebrow": "03 · Find a person",
+      "pinnedLabel": "Pinned support channels",
+      "filterTitle": "What feels hardest right now?",
+      "filterLabel": "Topic filters",
+      "filterHint": "Choose up to 3. You can see everyone without choosing—leaving this blank does not mean nothing is wrong. Sometimes it is hard to find the words.",
+      "rulesSummary": "How recommendations are ranked",
+      "resultsLabel": "Recommendations",
+      "matchReason": "Why this match: you selected {tags}, and these are among their specialties. Match score: {score}.",
+      "quote": { "open": "“", "close": "”" },
+      "format": "Format",
+      "booking": "How to book",
+      "cost": "Cost",
+      "anonymous": "Anonymous booking",
+      "anonymousYes": "You can withhold your name at first",
+      "anonymousNo": "Real name required",
+      "formats": {
+        "in-person": "In person",
+        "video": "Video",
+        "phone": "Phone",
+        "group": "In-person group"
+      },
+      "source": {
+        "label": "Verification record: ",
+        "pending": "Demonstration entry; credentials have not been verified. Before launch, replace it with an official school listing or credentialed professional and include the verification date and source.",
+        "verified": "Verified · {date}",
+        "verifiedWithSource": "Verified · {date} · {source}",
+        "dateUnavailable": "Date to be added"
+      },
+      "assessFirst": "Take the assessment first for evidence-based recommendations",
+      "talkFirst": "Talk to Xiaoqiao first",
+      "listingRule": "Listing standard: official school listings or credentialed professionals only."
+    }
+  }
+}

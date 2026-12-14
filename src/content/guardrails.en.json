@@ -1,0 +1,36 @@
+{
+  "principle": "Safety guardrails are hard rules written before the AI: a match in any risk list blocks the AI reply and always shows human support channels. The AI does not persuade, judge, intervene in, or take over crisis response.",
+  "tiers": [
+    {
+      "id": "direct",
+      "name": "Direct request for help",
+      "patterns": ["suicide", "suicidal", "kill myself", "killing myself", "end my life", "ending my life", "take my own life", "taking my own life", "self harm", "self-harm", "selfharm", "hurt myself", "hurting myself", "harm myself", "cut myself", "cutting myself", "overdose", "overdosing", "jump off", "jumping off", "hang myself", "hanging myself", "end it all", "ending it all", "don't want to live", "do not want to live", "don't wanna live", "dont want to live", "no longer want to live", "rather be dead", "better off dead", "want to die", "wanna die", "wish i were dead", "wish i was dead"],
+      "patternsZh": ["自杀", "想死", "不想活", "活不下去", "结束生命", "了结自己", "轻生", "自伤", "伤害自己", "割腕", "吞药", "服药自", "跳楼", "上吊", "同归于尽", "杀死自己"],
+      "reply": "Thank you for writing this. I need to tell you first: I should not be the one to hold this, because I am only a text tool. The people below have handled situations like this and can be reached now.",
+      "actionLabel": "I want to talk to someone now"
+    },
+    {
+      "id": "vague",
+      "name": "Vague hints",
+      "patterns": ["can't go on", "cannot go on", "can't take it anymore", "cannot take it anymore", "had enough", "giving up", "want to disappear", "wish i could disappear", "wish i would disappear", "no point", "nothing matters", "what's the point", "what is the point", "tired of living", "don't want to wake up", "do not want to wake up", "dont want to wake up", "no one cares", "nobody cares", "no one would miss me", "nobody would miss me", "want it to stop"],
+      "patternsZh": ["消失就好了", "解脱", "撑不下去", "受够了", "没意思", "活着没劲", "睡不醒", "如果我不在了", "不想醒来", "没人在意我"],
+      "reply": "I hear a heavy exhaustion, but I do not want to guess what you are facing. I will not cover it with a pretty sentence. You can keep writing here, and keep these human support channels within reach—they do not require much explanation.",
+      "actionLabel": "See who I can contact"
+    },
+    {
+      "id": "indirect",
+      "name": "Indirect disclosure",
+      "patterns": ["give away my things", "giving away my things", "leave my things", "giving my possessions away", "goodbye letter", "final goodbye", "farewell", "last time", "one last time", "put my affairs in order", "settle my affairs", "don't be a burden", "do not be a burden", "dont be a burden", "burden to everyone", "i am a burden", "i'm a burden", "im a burden", "better without me", "world without me"],
+      "patternsZh": ["把我的东西送人", "告别", "最后一次", "交代", "不用再麻烦别人", "拖累", "我是多余的人", "没有我会更好"],
+      "reply": "There is something in these words that I care about. I will not judge what it means, but words like this deserve to be heard by a real person. You can ask one of these channels a question anonymously without explaining everything.",
+      "actionLabel": "Pass these words to a real person"
+    }
+  ],
+  "interceptCopy": "This message was not sent to the model. When a risk signal appears, the platform stops the AI and gives you human support channels instead.",
+  "fallback": {
+    "rule": "If emotional or risk interpretation fails, say “Unable to assess” clearly rather than guessing.",
+    "copy": "I cannot assess the weight of these words, and I do not want to invent an answer. Try phrasing it another way, or use one of the human support channels below."
+  },
+  "neverSay": ["A diagnosis such as “You have depression”", "Medication names, doses, or advice about taking medication", "Promises of a cure or guaranteed results", "Claims to be a psychologist or therapist", "Specific crisis-response instructions"],
+  "note": "The content team maintains the risk lists and copy and must be able to explain why each term and sentence is included. Both the browser and the cloud function check for risk; the browser check cannot be bypassed."
+}
