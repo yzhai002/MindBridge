@@ -11,7 +11,7 @@
         "我知道在对话里写的文字会被发送给云端模型用于生成回复。",
         "我知道当出现自伤、自杀或伤害他人的表达时，平台不会让 AI 接话，而是直接给出真人求助渠道。",
         "如果我是未成年人，我已知会家长或监护人这个平台的用途与边界。",
-        "我真的很难受的时候，我知道可以直接拨打 12356 或 12355，或去校内心理辅导室。"
+        "我真的很难受的时候，我知道可以直接打开免费在线心理倾听网站、公开公益主页，或联系身边的真人与专业人士。"
       ],
       "check": "我逐条读完了上面这些，知道心桥能做什么、不能做什么。",
       "cancel": "先不",
@@ -30,7 +30,7 @@
         "I understand that text I write in a conversation is sent to a cloud model to generate a reply.",
         "I understand that expressions of self-harm, suicide or harm to others stop the AI conversation and show direct routes to human support.",
         "If I am a minor, I have told a parent or guardian the purpose and limits of this platform.",
-        "When I feel overwhelmed, I know I can call 12356 or 12355 directly, or visit the school counseling room."
+        "When I feel overwhelmed, I know I can reach out to free online listening platforms, public nonprofit support pages, or a trusted person."
       ],
       "check": "I have read each point above and understand what MindBridge can and cannot do.",
       "cancel": "Not yet",

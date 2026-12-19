@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { useCopy, useContent, useI18n } from '../lib/i18n';
 import { consentState, acceptConsent, withdrawConsent, exportAll } from '../lib/store';
 import { Letter } from '../components/Letter';
-import { Check, X, Download, ShieldCheck } from 'lucide-react';
+import { Check, X, Download, ShieldCheck, ExternalLink } from 'lucide-react';
 
-interface QuestionsContent { meta: { method: string; status: string }; }
-interface RulesContent { referral: { rule: string; trigger: number }; }
+interface AssessmentsContent { meta: { method: string }; }
 interface GuardrailsContent {
   principle: string;
   tiers: { id: string; name: string; patterns: string[]; reply: string }[];
@@ -14,13 +13,12 @@ interface GuardrailsContent {
   neverSay: string[];
 }
 interface PersonaContent { card: { name: string; role: string; personality: string; voice: string; boundaries: string[] }; }
-interface ChannelContent { id: string; name: string; kind: string; hours: string; how: string; cost: string; note: string; source: string; }
+interface ChannelContent { id: string; name: string; kind: string; url?: string; hours: string; how: string; cost: string; note: string; source: string; }
 interface TeacherContent { matching: { rule: string }; }
 
-export default function About() {
+export default function About({ paperTheme = 'garden' }: { paperTheme?: string }) {
   const copy = useCopy();
-  const questions = useContent<QuestionsContent>('questions');
-  const rules = useContent<RulesContent>('rules');
+  const assessments = useContent<AssessmentsContent>('assessments');
   const guardrails = useContent<GuardrailsContent>('guardrails');
   const persona = useContent<PersonaContent>('persona');
   const channels = useContent<ChannelContent[]>('channels');
@@ -45,7 +43,7 @@ export default function About() {
         <h1>{copy.about.title}</h1>
       </header>
 
-      <Letter greeting={t('about.letterGreeting')} label={t('about.letterLabel')} serial={t('about.letterSerial')} className="mb-about-letter" footer={{ left: copy.brand.english, right: copy.brand.edition }}>
+      <Letter theme={paperTheme} greeting={t('about.letterGreeting')} label={t('about.letterLabel')} serial={t('about.letterSerial')} className="mb-about-letter" footer={{ left: copy.brand.english, right: copy.brand.edition }}>
         <p className="mb-letter-text">{copy.about.nature}</p>
       </Letter>
 
@@ -86,29 +84,38 @@ export default function About() {
       <section className="mb-card">
         <h2>{t('about.channels.title')}</h2>
         <p>{t('about.channels.intro')}</p>
-        <ul className="mb-list">
+        <div className="mb-about-channels">
           {channels.map(channel => (
-            <li key={channel.id}>
-              <b>{channel.name}</b> · {t(`about.channels.kind.${channel.kind}`)} · {channel.hours}
-              <p>{channel.how}</p>
-              <p>{channel.cost} · {channel.note}</p>
-              <p className="mb-micro">{channel.source}</p>
-            </li>
+            <div key={channel.id} className="mb-about-channel-item">
+              <div className="mb-about-channel-head">
+                <div>
+                  <b>{channel.name}</b>
+                  <span className="mb-tag">{t(`about.channels.kind.${channel.kind}`)}</span>
+                </div>
+                {channel.url && (
+                  <a className="mb-secondary" href={channel.url} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink size={13} />
+                    {t('about.channels.openLink')}
+                  </a>
+                )}
+              </div>
+              <p className="mb-micro">{channel.hours} · {channel.cost} · {channel.how}</p>
+              <p>{channel.note}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section className="mb-card">
         <h2>{t('about.provenance.title')}</h2>
         <p>{t('about.provenance.body')}</p>
         <ul className="mb-list">
-          <li><b>{t('about.provenance.questions')}</b>{t('about.provenance.separator')}{questions.meta.method}<span className="mb-file">content/questions.json</span></li>
-          <li><b>{t('about.provenance.threshold')}</b>{t('about.provenance.separator')}{rules.referral.rule} {t('about.provenance.thresholdValue', { value: formatNumber(rules.referral.trigger) })}<span className="mb-file">content/rules.json</span></li>
+          <li><b>{t('about.provenance.questions')}</b>{t('about.provenance.separator')}{assessments.meta.method}<span className="mb-file">content/assessments.json</span></li>
+          <li><b>{t('about.provenance.threshold')}</b>{t('about.provenance.separator')}{t('about.provenance.thresholdValue', { value: formatNumber(40) })}<span className="mb-file">content/rules.json</span></li>
           <li><b>{t('about.provenance.persona')}</b>{t('about.provenance.separator')}{t('about.provenance.personaRule')}<span className="mb-file">content/persona.json</span></li>
           <li><b>{t('about.provenance.guardrails')}</b>{t('about.provenance.separator')}{t('about.provenance.guardrailsRule')}<span className="mb-file">content/guardrails.json</span></li>
           <li><b>{t('about.provenance.matching')}</b>{t('about.provenance.separator')}{teacherData.matching.rule}<span className="mb-file">content/teachers.json</span></li>
         </ul>
-        <p className="mb-demo-note">{questions.meta.status}</p>
       </section>
 
       <section className="mb-card">

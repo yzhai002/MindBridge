@@ -3,60 +3,60 @@
     "brand": { "home": "心桥 MindBridge，回到首页" },
     "nav": {
       "label": "主导航",
-      "home": "桥",
+      "home": "首页",
       "assess": "看见自己",
       "talk": "被陪伴",
       "teachers": "找到人",
-      "board": "数据",
+      "board": "足迹",
       "about": "关于"
     },
     "settings": {
-      "open": "打开声音、语言与显示设置",
-      "title": "设置",
+      "open": "打开声音与显示设置",
+      "title": "偏好设置",
       "language": "界面语言",
-      "display": "声音与显示",
-      "sound": "打字机械音",
+      "display": "声音与外观",
+      "sound": "轻柔按键音",
       "volume": "音量",
-      "reducedMotion": "减少动态效果",
-      "paper": "信纸",
+      "reducedMotion": "减少动效",
+      "paper": "信纸色调",
       "usePaper": "使用",
-      "note": "默认静音。声音只在你的浏览器里生成，不上传任何数据。语言选择会保存在这台设备上。",
-      "done": "好了"
+      "note": "默认静音，偏好仅保存在你的浏览器本地。",
+      "done": "完成"
     },
     "themes": {
-      "garden": "花园雾蓝",
-      "cream": "奶油花笺",
-      "moon": "月光信纸"
+      "garden": "海盐云白",
+      "cream": "暖杏信笺",
+      "moon": "暮光柔紫"
     }
   },
   "en": {
     "brand": { "home": "MindBridge, return home" },
     "nav": {
       "label": "Main navigation",
-      "home": "Bridge",
+      "home": "Home",
       "assess": "Notice",
-      "talk": "Be heard",
+      "talk": "Write",
       "teachers": "Connect",
-      "board": "Insights",
+      "board": "Activity",
       "about": "About"
     },
     "settings": {
-      "open": "Open sound, language and display settings",
-      "title": "Settings",
-      "language": "Interface language",
-      "display": "Sound & display",
-      "sound": "Typewriter sounds",
+      "open": "Open sound and display settings",
+      "title": "Preferences",
+      "language": "Language",
+      "display": "Sound & appearance",
+      "sound": "Subtle key sound",
       "volume": "Volume",
       "reducedMotion": "Reduce motion",
-      "paper": "Paper",
+      "paper": "Letter tone",
       "usePaper": "Use",
-      "note": "Sound is off by default and generated only in your browser. No audio is uploaded. Your language choice is saved on this device.",
+      "note": "Muted by default. Preferences stay locally in your browser.",
       "done": "Done"
     },
     "themes": {
-      "garden": "Garden mist",
-      "cream": "Cream blossom",
-      "moon": "Moonlight"
+      "garden": "Sea Salt Mist",
+      "cream": "Warm Apricot",
+      "moon": "Dusk Lavender"
     }
   }
 }

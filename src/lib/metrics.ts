@@ -31,8 +31,24 @@ export function computeMetrics() {
   const avgTurns = chats ? turns / chats : null;
 
   const dimensionAverages = DIMENSIONS.map(d => {
-    const values = reports.map(r => r.report.dimensions.find(x => x.id === d.id)).filter(x => !!x && x.complete) as { score: number }[];
-    return { id: d.id, average: values.length ? values.reduce((s, v) => s + v.score, 0) / values.length : null, samples: values.length };
+    const normalizedScores: number[] = [];
+    for (const r of reports) {
+      const matching = r.report.dimensions.filter(
+        x => x.complete && (x.signal === d.id || x.id === d.id),
+      );
+      for (const dim of matching) {
+        const minVal = dim.total;
+        const maxVal = dim.maxScore ?? dim.total * 5;
+        const span = Math.max(1, maxVal - minVal);
+        // Normalize onto 5..25 equivalent scale so 5-item and 10-item dimensions combine smoothly
+        normalizedScores.push(5 + ((dim.score - minVal) / span) * 20);
+      }
+    }
+    return {
+      id: d.id,
+      average: normalizedScores.length ? normalizedScores.reduce((s, v) => s + v, 0) / normalizedScores.length : null,
+      samples: normalizedScores.length,
+    };
   });
 
   const days = new Map<string, number>();

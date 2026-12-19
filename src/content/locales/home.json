@@ -1,46 +1,84 @@
 {
   "zh": {
     "home": {
-      "start": "从「看见自己」开始",
-      "talk": "今天想先说两句",
-      "stepsLabel": "三个入口",
-      "go": "进去看看",
+      "start": "开始看见自己",
+      "startSub": "4 大心理专题 · 每类 50 题（共 200 题）",
+      "viewReport": "查看上次快照",
+      "talk": "先给小桥写句心里话",
+      "stepsLabel": "继续探索",
+      "moreHeading": "看见自己之后，还可以去这里",
+      "go": "去看看",
+      "primaryBadge": "核心入口 · 4 类专题",
+      "cardTitle": "选择想探索的心理专题",
+      "cardSubtitle": "每类 50 道独立原创题，不重样；答完自动生成五维雷达图并联动「找到人」智能推荐",
+      "cardCta": "进入专题题库",
+      "cardRetake": "切换专题重测",
+      "cardLastUpdate": "上次记录 · {date}",
+      "cardScoreHint": "进度自动存本机 · 随时暂停续答",
+      "cardItemCount": "50 题",
+      "cardDoneBadge": "已测过",
+      "cardDraftBadge": "已答 {done}/50",
+      "cardDims": {
+        "mood": "情绪状态",
+        "stress": "学业压力",
+        "sleep": "睡眠作息",
+        "peer": "同伴关系"
+      },
       "letterLabel": "MIND BRIDGE",
       "serial": "№ 01",
       "letterNote": "你写下一封信，桥那边回你一封信。\n报告是回信，小桥的话是回信，\n那张写着真人渠道的笺，也是回信。",
       "memory": {
         "label": "这台设备上的记录",
-        "heading": "上次到这里，是{date}。",
-        "report": "最近一份报告",
-        "dimensionsTriggered": "{count} 个维度达到了建议求助",
-        "belowThreshold": "四个维度都在建议求助线以下",
+        "heading": "继续上次的进度",
+        "report": "最近一次快照",
+        "dimensionsTriggered": "{count} 个维度偏重，建议关注",
+        "belowThreshold": "四个维度目前都比较平稳",
         "localOnly": "仅存本机",
-        "chat": "未写完的信",
-        "messageCount": "{count} 条"
+        "chat": "上次写给小桥的信",
+        "messageCount": "{count} 条对话"
       },
-      "principlesLabel": "产品边界"
+      "principlesLabel": "隐私与边界"
     }
   },
   "en": {
     "home": {
-      "start": "Start by noticing yourself",
-      "talk": "Say a little today",
-      "stepsLabel": "Three ways in",
-      "go": "Explore",
+      "start": "Start noticing yourself",
+      "startSub": "4 categories · 50 items each (200 total)",
+      "viewReport": "View last snapshot",
+      "talk": "Write to Xiaoqiao",
+      "stepsLabel": "Keep exploring",
+      "moreHeading": "After checking in, go at your own pace",
+      "go": "Open",
+      "primaryBadge": "Core · 4 Categories",
+      "cardTitle": "Pick a psychology topic to explore",
+      "cardSubtitle": "50 unique questions per category—generates a 5-axis radar snapshot and powers smart Connect picks",
+      "cardCta": "Explore categories",
+      "cardRetake": "Try another topic",
+      "cardLastUpdate": "Last check-in · {date}",
+      "cardScoreHint": "Auto-saved locally · pause anytime",
+      "cardItemCount": "50 Qs",
+      "cardDoneBadge": "Completed",
+      "cardDraftBadge": "{done}/50 saved",
+      "cardDims": {
+        "mood": "Mood",
+        "stress": "Study load",
+        "sleep": "Sleep",
+        "peer": "Friendships"
+      },
       "letterLabel": "MIND BRIDGE",
       "serial": "No. 01",
       "letterNote": "You write a letter, and the other side writes back.\nThe report is a reply, Xiaoqiao's words are a reply,\nand the note with real human support is a reply too.",
       "memory": {
-        "label": "Records on this device",
-        "heading": "You were last here on {date}.",
-        "report": "Latest report",
-        "dimensionsTriggered": "{count} dimensions are in the range where support is recommended",
-        "belowThreshold": "All four dimensions are below the support threshold",
-        "localOnly": "Stored only on this device",
-        "chat": "Unfinished letter",
-        "messageCount": "{count} messages"
+        "label": "Saved on this device",
+        "heading": "Pick up where you left off",
+        "report": "Latest snapshot",
+        "dimensionsTriggered": "{count} dimensions feel heavier lately",
+        "belowThreshold": "All four dimensions look steady",
+        "localOnly": "Local only",
+        "chat": "Recent letter to Xiaoqiao",
+        "messageCount": "{count} notes"
       },
-      "principlesLabel": "Product boundaries"
+      "principlesLabel": "Privacy & boundaries"
     }
   }
 }

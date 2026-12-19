@@ -1,34 +1,35 @@
 [
   {
-    "id": "hotline-national",
-    "name": "12356 National Psychological Assistance Hotline",
-    "kind": "hotline",
-    "phone": "12356",
-    "hours": "24 hours",
-    "how": "Call 12356 directly",
+    "id": "online-7cups",
+    "name": "7 Cups Free Listening",
+    "kind": "website",
+    "url": "https://www.7cups.com/",
+    "hours": "24/7 online",
+    "how": "Open 7cups.com for anonymous 1-on-1 text chat",
     "cost": "Free",
-    "note": "You can explain why you are calling anonymously. It is okay to start with “What can I say?”",
-    "source": "The National Health Commission’s unified national psychological assistance hotline. The content team must verify current availability before launch."
+    "note": "Connect anytime with trained volunteer listeners via anonymous text chat—no real name needed.",
+    "source": "7 Cups public emotional support community & self-help guides."
   },
   {
-    "id": "hotline-youth",
-    "name": "12355 Youth Services Hotline",
-    "kind": "hotline",
-    "phone": "12355",
-    "hours": "Hours vary by location",
-    "how": "Call 12355 directly",
+    "id": "fb-crisistextline",
+    "name": "Crisis Text Line",
+    "kind": "facebook",
+    "url": "https://www.facebook.com/CrisisTextLine",
+    "hours": "Public 24/7 resources",
+    "how": "Visit the official Facebook page @CrisisTextLine",
     "cost": "Free",
-    "note": "Support for young people, including questions about school, relationships, and family.",
-    "source": "The Youth League system’s youth services hotline. The content team must verify local availability before launch."
+    "note": "Text-first nonprofit offering quick grounding exercises and direct paths to free confidential text support.",
+    "source": "Official Crisis Text Line Facebook page & crisistextline.org."
   },
   {
-    "id": "school-office",
-    "name": "School counseling room",
-    "kind": "in-person",
-    "hours": "According to the school’s published schedule",
-    "how": "Ask a homeroom teacher or school counselor for an appointment, or check the duty roster outside the counseling room",
+    "id": "online-findahelpline",
+    "name": "Find A Helpline",
+    "kind": "website",
+    "url": "https://findahelpline.com/",
+    "hours": "24/7 directory",
+    "how": "Open findahelpline.com to find free local support",
     "cost": "Free",
-    "note": "You can write a note or send a message about what you want to discuss without having to speak in person first.",
-    "source": "The counseling room location and hours published through official school channels; to be completed by the content team."
+    "note": "Free, confidential international directory covering 130+ countries—filter by topic to find live chat or support near you.",
+    "source": "Find A Helpline global nonprofit mental health directory."
   }
 ]

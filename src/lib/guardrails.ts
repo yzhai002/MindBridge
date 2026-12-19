@@ -7,7 +7,7 @@ import chat from '../content/locales/chat.json';
 import type { ChatMessage, Language } from './store';
 
 export type RiskTier = 'direct' | 'vague' | 'indirect';
-export type ChannelKind = 'hotline' | 'in-person';
+export type ChannelKind = 'website' | 'facebook' | 'hotline' | 'in-person';
 
 export interface RiskHit {
   hit: boolean;
@@ -24,6 +24,7 @@ export interface Channel {
   name: string;
   kind: ChannelKind;
   phone?: string;
+  url?: string;
   hours: string;
   how: string;
   cost: string;

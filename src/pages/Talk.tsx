@@ -28,9 +28,13 @@ export default function Talk({ settings }: { settings: Settings }) {
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [list, setList] = useState<Conversation[]>(() => loadConversations());
   const endRef = useRef<HTMLDivElement>(null);
+  const editorRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => { log('talk_open'); void probeService().then(setMode); }, []);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: settings.reducedMotion ? 'auto' : 'smooth', block: 'end' }); }, [convo.messages, busy, settings.reducedMotion]);
+  useEffect(() => {
+    if (convo.messages.length === 0 && !busy) return;
+    endRef.current?.scrollIntoView({ behavior: settings.reducedMotion ? 'auto' : 'smooth', block: 'end' });
+  }, [convo.messages, busy, settings.reducedMotion]);
 
   const stamp = (iso: string) => formatDate(iso, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const serial = (index: number) => `№ ${formatNumber(index + 1, { minimumIntegerDigits: 2, useGrouping: false })}`;
@@ -101,7 +105,6 @@ export default function Talk({ settings }: { settings: Settings }) {
         setNotice({ key: result.copyKey, values: result.values });
         setDraft(text);
       } else if (!result.copy) {
-        // No live service: keep the sample clearly separate from model output.
         const msg: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', text: demoReply(text, locale), at: now(), source: 'demo', copyKey: demoReplyKey(text), locale };
         update({ ...convo, messages: [...withUser, msg] });
         log('talk_turn', { source: 'demo' });
@@ -134,7 +137,13 @@ export default function Talk({ settings }: { settings: Settings }) {
     return out;
   }, [convo.messages]);
 
-  /** User and model text is never translated. Only metadata-backed system copy follows the current locale. */
+  const starters = [0, 1, 2, 3].map(i => t(`chat.starters.${i}`)).filter(s => !s.startsWith('chat.starters.'));
+
+  const pickStarter = (text: string) => {
+    type(text);
+    editorRef.current?.focus();
+  };
+
   const tierIdFor = (message: ChatMessage): RiskTier | undefined => messageTierId(message);
   const replyText = (message: ChatMessage) => localizedMessageText(message, locale, t);
 
@@ -170,8 +179,19 @@ export default function Talk({ settings }: { settings: Settings }) {
           {pairs.length === 0 && !busy && (
             <div className="mb-thread-empty">
               <Feather size={22} />
-              <p>{t('chat.placeholder')}</p>
-              <p className="mb-micro">{t('chat.emptyHint')}</p>
+              <p>{t('chat.emptyHint')}</p>
+              {starters.length > 0 && (
+                <div className="mb-starters">
+                  <span className="mb-starters-title">{t('chat.startersTitle')}</span>
+                  <div className="mb-starter-chips">
+                    {starters.map(starter => (
+                      <button key={starter} type="button" className="mb-starter-chip" onClick={() => pickStarter(starter)}>
+                        {starter}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -179,12 +199,12 @@ export default function Talk({ settings }: { settings: Settings }) {
             {pairs.map((pair, index) => (
               <article className="mb-pair" key={pair.key}>
                 {pair.user && (
-                  <Letter greeting={t('chat.greetingOutgoing')} label={t('chat.outgoingLabel')} serial={serial(index)} className="mb-letter-out" footer={{ left: t('chat.sent'), right: stamp(pair.user.at) }}>
+                  <Letter theme={settings.paperTheme} greeting={t('chat.greetingOutgoing')} label={t('chat.outgoingLabel')} serial={serial(index)} className="mb-letter-out" footer={{ left: t('chat.sent'), right: stamp(pair.user.at) }}>
                     <p className="mb-letter-text">{pair.user.text}</p>
                   </Letter>
                 )}
                 {pair.reply && (
-                  <Letter greeting={t('chat.greetingReply')} label={t('chat.replyLabel')} serial={serial(index)} className="mb-letter-reply"
+                  <Letter theme={settings.paperTheme} greeting={t('chat.greetingReply')} label={t('chat.replyLabel')} serial={serial(index)} className="mb-letter-reply"
                     footer={{ left: t(`chat.source.${pair.reply.source}`), right: stamp(pair.reply.at) }}>
                     <p className="mb-letter-text" {...(pair.reply.source === 'model' && pair.reply.replyLocale ? { lang: pair.reply.replyLocale === 'zh' ? 'zh-CN' : 'en' } : {})}>{replyText(pair.reply)}</p>
                     <div className="mb-letter-badge">
@@ -211,15 +231,40 @@ export default function Talk({ settings }: { settings: Settings }) {
           </div>
 
           <div className="mb-compose">
-            <Letter greeting={t('chat.greetingDraft')} label={t('chat.draftLabel')} serial={t('chat.localDraft')} className="mb-letter-draft" ornament={false}
-              footer={{ left: t('chat.charCount', { count: formatNumber(charCount(draft)), limit: formatNumber(LIMITS.maxInputChars) }), right: mode === 'live' ? t('chat.liveCompose') : t('chat.demoCompose') }}>
-              <textarea className="mb-editor" value={draft} placeholder={t('chat.placeholder')} aria-label={t('chat.editorLabel')}
-                onChange={event => type(event.target.value)} onKeyDown={keySound} onCompositionEnd={keySound} />
+            <Letter
+              theme={settings.paperTheme}
+              greeting={t('chat.greetingDraft')}
+              label={t('chat.draftLabel')}
+              serial={t('chat.localDraft')}
+              className="mb-letter-draft"
+              ornament={false}
+              footer={{ left: t('chat.charCount', { count: formatNumber(charCount(draft)), limit: formatNumber(LIMITS.maxInputChars) }), right: mode === 'live' ? t('chat.liveCompose') : t('chat.demoCompose') }}
+            >
+              <textarea
+                ref={editorRef}
+                className="mb-editor"
+                value={draft}
+                placeholder={t('chat.placeholder')}
+                aria-label={t('chat.editorLabel')}
+                onChange={event => type(event.target.value)}
+                onKeyDown={event => {
+                  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+                    event.preventDefault();
+                    send();
+                    return;
+                  }
+                  keySound();
+                }}
+                onCompositionEnd={keySound}
+              />
             </Letter>
             {notice && <p className="mb-notice" role="alert">{t(notice.key, notice.values)}</p>}
             <div className="mb-compose-foot">
               <span className="status-line"><span className="status-dot" />{t('chat.privacy')}</span>
-              <button className="mb-primary" onClick={send} disabled={busy || !draft.trim() || !!notice}><Send size={15} />{t('chat.send')}</button>
+              <div className="mb-compose-right">
+                <span className="mb-shortcut">{t('chat.sendShortcut')}</span>
+                <button className="mb-primary" onClick={send} disabled={busy || !draft.trim() || !!notice}><Send size={15} />{t('chat.send')}</button>
+              </div>
             </div>
           </div>
         </div>

@@ -1,118 +1,118 @@
 {
   "brand": {
     "name": "MindBridge",
-    "english": "A bridge to be heard",
-    "tagline": "Write it down. Someone will catch it.",
-    "intro": "MindBridge is an emotional self-awareness tool for young people: notice how you feel, be heard, then find a real person. It is a bridge, not a destination.",
-    "edition": "Educational demonstration"
+    "english": "A quiet bridge to yourself",
+    "tagline": "Notice yourself first. Take the next step at your pace.",
+    "intro": "A quiet, no-login space to check in with your emotions: take a 4-minute snapshot, write a letter when you need company, and reach real people anytime.",
+    "edition": "Personal Project"
   },
   "home": {
-    "eyebrow": "MINDBRIDGE · EMOTIONAL SELF-AWARENESS FOR YOUNG PEOPLE",
-    "title": "Feelings are not something to endure. They are something to be met with care.",
-    "body": "School counselors have limited time and appointments can be hard to reach. Being seen seeking counseling can itself feel discouraging, and online tests often end without a next step. MindBridge connects those gaps: understand your current state, talk without judgment, then reach a real person.",
+    "eyebrow": "MINDBRIDGE · PERSONAL EMOTION SPACE",
+    "title": "Notice yourself first.\nYou don't have to carry it alone.",
+    "body": "Explore 4 distinct psychology categories with 50 unique items each (200 questions total)—covering mood & stress, sleep rhythm, relationships, and focus. No total grade, just clear self-awareness linked to smart support picks.",
     "steps": [
-      { "no": "01", "id": "assess", "title": "Notice yourself", "desc": "Four dimensions, 20 questions, about 4 minutes. Get a radar report with a reading of each dimension and practical self-care ideas.", "route": "#/assess" },
-      { "no": "02", "id": "talk", "title": "Be heard", "desc": "Write on the letter paper and Xiaoqiao writes back. No judgment, medication advice or promises of a cure.", "route": "#/talk" },
-      { "no": "03", "id": "teachers", "title": "Find a person", "desc": "Match with counselors and support channels using your own topic tags. Every match comes with a reason, and crisis support stays pinned.", "route": "#/teachers" }
+      { "no": "01", "id": "assess", "title": "Notice yourself", "desc": "4 dedicated psychology categories × 50 unique items each. Get a 5-axis radar snapshot and tailored insights.", "route": "#/assess" },
+      { "no": "02", "id": "talk", "title": "Be heard", "desc": "Write a few lines to Xiaoqiao whenever things feel heavy. Calm listening, zero judgment.", "route": "#/talk" },
+      { "no": "03", "id": "teachers", "title": "Find a person", "desc": "Curated free Facebook mental health pages and online support websites, adaptively ranked from your results.", "route": "#/teachers" }
     ],
     "principles": [
-      { "title": "Screening, not diagnosis", "desc": "Every output states that it is for reflection only and is not a medical diagnosis." },
-      { "title": "Real people in a crisis", "desc": "When risk signals appear, the AI stops and offers direct routes to human support." },
-      { "title": "Your data stays here", "desc": "No account. Assessments and local records stay in this browser; letters go to the cloud model only with your consent." }
+      { "title": "Stays on your device", "desc": "No account required. Your answers and letters live locally in your browser." },
+      { "title": "Reflection, not diagnosis", "desc": "Built to help you notice how you feel—not a medical diagnosis or therapy substitute." },
+      { "title": "Real people when it matters", "desc": "If crisis signals show up, AI steps back and hands you direct human hotlines." }
     ]
   },
   "assess": {
-    "intro": "The four dimensions are scored separately. There is no total score and no right answer. Choose what you have genuinely felt over the past two weeks, not what you think you should feel.",
-    "privacy": "Answers are stored only on this device. They are not uploaded and no name is recorded.",
-    "unfinished": "{n} questions are still unanswered. You can skip unanswered items and view the report now. They will not affect your score, and the report will identify any incomplete dimensions.",
-    "submit": "Create my report",
-    "skipIncomplete": "Skip unanswered questions"
+    "intro": "Choose the psychology topic that fits what you want to explore right now (50 unique items across 5 sub-dimensions per category). Progress auto-saves locally.",
+    "privacy": "Your answers stay only on this device. Never uploaded, never tied to your name.",
+    "unfinished": "{n} questions are still unanswered. You can skip them to preview the snapshot now; incomplete dimensions will be clearly marked.",
+    "submit": "Create my snapshot",
+    "skipIncomplete": "Skip unanswered"
   },
   "report": {
-    "title": "Your four-dimension emotional report",
-    "radarHint": "Each axis is independent. Further outward means more distress in that dimension. This is not a ranking or a diagnosis.",
-    "dimensionIntro": "What this dimension measures",
+    "title": "Your self-awareness snapshot",
+    "radarHint": "Each axis stands alone—further out means heavier load lately. Not a grade, just a clear map of right now.",
+    "dimensionIntro": "What this checks",
     "levelLabel": "Current range",
-    "selfHelp": "Something you can try yourself",
-    "referralTitle": "One dimension is in the range where support is recommended",
-    "incompleteTitle": "This report is incomplete",
+    "selfHelp": "Gentle steps you can try",
+    "referralTitle": "Some areas feel heavy right now—talking to someone can help",
+    "incompleteTitle": "This snapshot is incomplete",
     "actions": [
-      { "label": "Talk to a real person", "route": "#/teachers" },
-      { "label": "Tell Xiaoqiao", "route": "#/talk" },
-      { "label": "Take it again", "route": "#/assess" }
+      { "label": "Explore human support", "route": "#/teachers" },
+      { "label": "Write to Xiaoqiao", "route": "#/talk" },
+      { "label": "Check in again", "route": "#/assess" }
     ],
-    "saved": "This report is saved in My Letters on this device."
+    "saved": "Saved locally in your browser so you can revisit anytime."
   },
   "talk": {
     "title": "Write a letter to Xiaoqiao",
-    "placeholder": "What would you like to leave here today?",
-    "hint": "Write as much or as little as you like, even one sentence. Xiaoqiao will not judge you; sending a letter submits its text to the cloud model, with your consent requested first.",
-    "send": "Send this letter",
+    "placeholder": "What has been sitting on your mind lately?",
+    "hint": "One sentence or a whole page—both are welcome. No judgment, and we always ask before sending anything to the cloud model.",
+    "send": "Send letter",
     "waiting": "Xiaoqiao is reading your letter…",
     "riskTitle": "This message was not sent to the model",
-    "newChat": "Start another letter",
-    "history": "Earlier letters"
+    "newChat": "New letter",
+    "history": "Past letters"
   },
   "teachers": {
-    "title": "Who can I talk to?",
-    "intro": "Choose one or two things that feel hardest right now. The reason for each match will appear on its card. You can also skip the filters and see everyone.",
-    "pinnedTitle": "Available right now",
-    "pinnedNote": "These options are unaffected by filters and appear on every page.",
-    "noMatch": "There are no closer matches, not no options. The list below is ordered by ease of booking.",
-    "verifiedOk": "Verified",
-    "verifiedPending": "Credentials pending verification",
-    "emptyState": "Demonstration data did not load."
+    "title": "Find someone to talk to",
+    "intro": "Pick one or two topics that feel heaviest right now. Every match explains why, or you can browse all options directly.",
+    "pinnedTitle": "Free hotlines open right now",
+    "pinnedNote": "Always visible and unaffected by filters whenever you need a real voice.",
+    "noMatch": "No exact tag overlap—showing all available channels ordered by ease of access.",
+    "verifiedOk": "Verified info",
+    "verifiedPending": "Sample entry",
+    "emptyState": "No directory entries loaded."
   },
   "board": {
-    "title": "Product insights",
-    "intro": "These metrics count anonymous activity in this browser to support decisions in Lesson 12. Nothing is uploaded, no name is recorded and no personal identity is tracked.",
+    "title": "Local activity",
+    "intro": "Anonymous counts stored strictly inside your own browser so you can review your pace, export a backup, or clear everything in one click.",
     "metrics": [
-      { "id": "completion", "name": "Assessment completion rate", "formula": "Reports created ÷ assessments started", "read": "Below 60% suggests the assessment feels too long or tiring. Shorten it before adding more guidance." },
-      { "id": "readRate", "name": "Report read rate", "formula": "Reports read to the end or opened by dimension ÷ reports created", "read": "A low rate means the layout is not inviting people to keep reading. Improve the layout before rewriting the copy." },
-      { "id": "helpClick", "name": "Support-link clicks", "formula": "Number of times a support channel is opened", "read": "This is the action MindBridge most wants people to take. A low count means support is hidden too deeply; a high count means the safety net is working." },
-      { "id": "turns", "name": "Average conversation turns", "formula": "Xiaoqiao replies ÷ conversations", "read": "Very few turns often means the first reply did not make someone want to continue." }
+      { "id": "completion", "name": "Check-in completion", "formula": "Snapshots created ÷ check-ins started", "read": "Shows how often you finish a full check-in once started." },
+      { "id": "readRate", "name": "Snapshot read rate", "formula": "Snapshots read ÷ snapshots created", "read": "Tracks how often you explore the full breakdown after finishing." },
+      { "id": "helpClick", "name": "Human support clicks", "formula": "Times a real support option was opened", "read": "Reaching out for real support is a strong, clear step." },
+      { "id": "turns", "name": "Avg. letter replies", "formula": "Xiaoqiao replies ÷ conversations", "read": "Shows how many back-and-forth notes you usually exchange." }
     ],
-    "empty": "There is no local activity yet. Complete an assessment or write a letter to see data here.",
-    "reset": "Clear data on this device"
+    "empty": "No local activity yet. Start with a 4-minute check-in or write a short note to Xiaoqiao.",
+    "reset": "Clear local data"
   },
   "about": {
     "title": "About MindBridge",
-    "nature": "MindBridge is an emotional self-awareness tool, not a diagnostic tool, a treatment or a substitute for counseling. It does one thing: make the path from “something feels wrong” to “I want to tell someone” easier to take.",
+    "nature": "MindBridge is an independent personal project for emotional self-awareness. It isn't a diagnostic or clinical service—it simply aims to make the small step from “something feels off” to “I'm ready to talk to someone” gentler and clearer.",
     "data": {
-      "title": "How data is handled",
-      "body": "The platform has no account system and does not collect names, classes, phone numbers or other directly identifying information. Assessment answers, reports and letters are stored in the local storage of the browser you use. Clearing browser data removes them; the platform cannot restore them and keeps no backup. The insights board counts anonymous activity only and cannot trace it back to a person.",
-      "ai": "AI conversations send the current letter to a cloud language model to generate a reply. This is the only path where content leaves the device, and the interface and consent notice both say so. Assessments and local records are not uploaded."
+      "title": "Your data stays yours",
+      "body": "No accounts, no names, no phone numbers, and no tracking. Check-in answers, snapshots, and letters live strictly in your browser's local storage. Clearing your browser data deletes them permanently with no server copy.",
+      "ai": "Only when you choose to send a letter to Xiaoqiao does that text go to the cloud model to generate a reply, and only after you confirm consent. Everything else stays on your device."
     },
-    "aiLabel": "Every model-generated reply is labeled “AI generated”. Sample replies shown when no model is connected are labeled “Demo reply · no model called” and are never presented as real model output.",
+    "aiLabel": "Every model reply is clearly tagged “AI generated”. Local fallback replies are tagged “Demo reply · no model called” so you always know what you're reading.",
     "consent": {
-      "title": "Informed consent (please read before use)",
+      "title": "Before we begin",
       "items": [
-        "I understand this is a self-awareness tool, not a diagnosis or treatment.",
-        "I understand my answers and letters are stored only on this device and disappear when browser data is cleared.",
-        "I understand that text I write in a conversation is sent to a cloud model to generate a reply.",
-        "I understand that expressions of self-harm, suicide or harm to others stop the AI conversation and show direct routes to human support.",
-        "If I am a minor, I have told a parent or guardian the purpose and limits of this platform.",
-        "When I feel overwhelmed, I know I can call 12356 or 12355 directly, or visit the school counseling room."
+        "I understand MindBridge is a self-awareness tool, not a medical diagnosis or therapy.",
+        "I understand my answers and letters stay only in this browser and vanish if cleared.",
+        "I understand letters sent to Xiaoqiao go to a cloud model to generate a reply.",
+        "I understand expressions of self-harm or harm to others pause AI replies and show direct human support.",
+        "If I am a minor, I have let a parent or guardian know I am using this tool.",
+        "When things feel overwhelming, I know I can reach out to free online listening platforms, public nonprofit support pages, or a trusted person."
       ]
     },
     "redlines": {
-      "title": "Six non-negotiable checks",
+      "title": "Six principles we never bend",
       "items": [
-        { "rule": "Screening, not diagnosis", "check": "Reports, conversations and recommendations all state that they do not constitute a medical diagnosis.", "owner": "Content team" },
-        { "rule": "Human support in a crisis", "check": "A risk-word match blocks AI replies and always shows human support channels. Both the browser and the cloud function check this.", "owner": "Product team" },
-        { "rule": "Data boundaries", "check": "No account and no upload; data stays local. The AI conversation path that leaves the device is disclosed and consented to.", "owner": "Technical lead (teacher)" },
-        { "rule": "AI labeling", "check": "Model-generated content is always explicitly labeled; demo replies are labeled separately.", "owner": "Content team" },
-        { "rule": "Source verification", "check": "Recommendations use only official school or credentialed sources, with verification details shown on each entry.", "owner": "Content team" },
-        { "rule": "No treatment promises", "check": "Prompt rules and reply review prohibit promises of a cure or medication advice.", "owner": "Product team" }
+        { "rule": "Reflection, not diagnosis", "check": "Every snapshot and reply clearly notes it is for reflection only.", "owner": "Experience" },
+        { "rule": "Human-first in crisis", "check": "Risk detection stops AI on both client and server and surfaces live hotlines.", "owner": "Safety" },
+        { "rule": "Local-first privacy", "check": "No login, no upload by default; AI letters require explicit consent.", "owner": "Privacy" },
+        { "rule": "Clear AI labeling", "check": "Model replies, local demos, and safety blocks are always distinguished.", "owner": "Transparency" },
+        { "rule": "Real public channels", "check": "Free hotlines and local support options list clear hours and contact paths.", "owner": "Directory" },
+        { "rule": "No medical overreach", "check": "No medication advice, no cure promises, and no manipulative nudges.", "owner": "Guardrails" }
       ]
     },
-    "demo": "This project is an educational course demonstration. The question bank, threshold, persona, risk-word lists and directory entries are teaching examples, not a medical or psychological service."
+    "demo": "Independent personal project · Questions and suggestions are for everyday self-reflection only and are not medical advice."
   },
   "footer": {
-    "note": "MindBridge · Emotional self-awareness for young people (educational demonstration)",
+    "note": "MindBridge · A quiet, private space for self-awareness",
     "links": [
-      { "label": "About & informed consent", "route": "#/about" },
-      { "label": "Product insights", "route": "#/board" }
+      { "label": "About & privacy", "route": "#/about" },
+      { "label": "Local activity", "route": "#/board" }
     ]
   }
 }

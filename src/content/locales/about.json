@@ -1,10 +1,10 @@
 {
   "zh": {
     "about": {
-      "eyebrow": "诚实底盘",
-      "letterGreeting": "先说清楚，",
+      "eyebrow": "关于这个小站",
+      "letterGreeting": "你好，",
       "letterLabel": "ABOUT MINDBRIDGE",
-      "letterSerial": "№ 00",
+      "letterSerial": "PERSONAL",
       "export": "导出本机数据备份",
       "exportNote": "备份为可读 JSON，不含身份信息，请自行保管。",
       "ai": {
@@ -17,8 +17,8 @@
         "neverTitle": "AI 不做什么（禁止清单）"
       },
       "provenance": {
-        "title": "口径从哪里来",
-        "body": "心桥的规则全部写在可编辑的 JSON 里，改文件就改产品，不需要动代码。每条规则都要能被答辩：",
+        "title": "规则与透明说明",
+        "body": "心桥的题库、阈值、人设与护栏都写在明文 JSON 配置中，公开透明、随时可查：",
         "separator": "：",
         "questions": "题库",
         "threshold": "阈值",
@@ -42,9 +42,12 @@
         "accept": "我现在就读过并同意"
       },
       "channels": {
-        "title": "真人求助渠道",
-        "intro": "这些渠道不参与匹配排序，也不依赖 AI 回复。需要时可以直接使用。",
+        "title": "免费在线支持与公开主页",
+        "intro": "这些公益网站与 Facebook 公开主页不依赖 AI 回复，随时可以直接打开访问。",
+        "openLink": "前往访问",
         "kind": {
+          "website": "免费网站",
+          "facebook": "Facebook 主页",
           "hotline": "热线",
           "in-person": "线下",
           "phone": "电话"
@@ -54,10 +57,10 @@
   },
   "en": {
     "about": {
-      "eyebrow": "An honest foundation",
-      "letterGreeting": "First, the basics,",
+      "eyebrow": "About this project",
+      "letterGreeting": "Hi there,",
       "letterLabel": "ABOUT MINDBRIDGE",
-      "letterSerial": "No. 00",
+      "letterSerial": "PERSONAL",
       "export": "Export a backup from this device",
       "exportNote": "The backup is readable JSON with no identity information. Keep it safe yourself.",
       "ai": {
@@ -70,8 +73,8 @@
         "neverTitle": "What the AI will not do (prohibited list)"
       },
       "provenance": {
-        "title": "Where the rules come from",
-        "body": "MindBridge's rules live in editable JSON files. Changing a file changes the product without changing code. Every rule must be explainable:",
+        "title": "How everything works",
+        "body": "MindBridge's questions, thresholds, persona, and safety guardrails live in plain JSON configs so nothing is a black box:",
         "separator": ": ",
         "questions": "Question bank",
         "threshold": "Threshold",
@@ -95,9 +98,12 @@
         "accept": "I have read this and agree"
       },
       "channels": {
-        "title": "Real human support",
-        "intro": "These channels are not ranked by matching and do not depend on an AI reply. You can use them directly whenever you need to.",
+        "title": "Free online support & public pages",
+        "intro": "These nonprofit websites and public Facebook pages don't depend on AI replies and can be opened anytime.",
+        "openLink": "Open link",
         "kind": {
+          "website": "Free Website",
+          "facebook": "Facebook Page",
           "hotline": "Hotline",
           "in-person": "In person",
           "phone": "Phone"

@@ -1,34 +1,35 @@
 [
   {
-    "id": "hotline-national",
-    "name": "12356 全国心理援助热线",
-    "kind": "hotline",
-    "phone": "12356",
-    "hours": "24 小时",
-    "how": "直接拨打 12356",
+    "id": "online-7cups",
+    "name": "7 Cups 免费匿名倾听",
+    "kind": "website",
+    "url": "https://www.7cups.com/",
+    "hours": "24 小时在线",
+    "how": "打开 7cups.com 匿名开始文字聊天",
     "cost": "免费",
-    "note": "接通即可匿名说明来意，可以先只问「我可以说什么」。",
-    "source": "国家卫生健康委公布的全国统一心理援助热线。上线前由内容组复核最新开通情况。"
+    "note": "随时可以和受过训练的公益倾听者一对一匿名打字倾诉，不需要实名，也没有门槛。",
+    "source": "7 Cups 公开免费情绪倾听平台（支持文字聊天与自助指南）。"
   },
   {
-    "id": "hotline-youth",
-    "name": "12355 青少年服务热线",
-    "kind": "hotline",
-    "phone": "12355",
-    "hours": "各地服务时段不同",
-    "how": "直接拨打 12355",
+    "id": "fb-crisistextline",
+    "name": "Crisis Text Line",
+    "kind": "facebook",
+    "url": "https://www.facebook.com/CrisisTextLine",
+    "hours": "全天候公开资源",
+    "how": "访问 Facebook 官方主页 @CrisisTextLine",
     "cost": "免费",
-    "note": "面向青少年的咨询与求助，也可问学业、人际、家庭问题。",
-    "source": "共青团系统的青少年服务热线。上线前由内容组复核本地开通情况。"
+    "note": "专注文字倾诉与情绪稳态安抚的公益主页，提供当下的呼吸接地技巧与免费文字支持入口。",
+    "source": "Crisis Text Line 官方公益 Facebook 主页与网站 crisistextline.org。"
   },
   {
-    "id": "school-office",
-    "name": "校内心理辅导室",
-    "kind": "in-person",
-    "hours": "以学校公布时间为准",
-    "how": "找班主任或心理老师预约，或直接到辅导室门口看值班表",
+    "id": "online-findahelpline",
+    "name": "Find A Helpline 公益求助导航",
+    "kind": "website",
+    "url": "https://findahelpline.com/",
+    "hours": "24 小时可用",
+    "how": "打开 findahelpline.com 按地区查找免费匿名支持",
     "cost": "免费",
-    "note": "可以先写纸条或发消息说明想聊什么，不必当面开口。",
-    "source": "本校官方渠道公布的辅导室位置与开放时间，由内容组填写。"
+    "note": "覆盖全球 130+ 国家与地区的免费保密心理支持导航站，可按国家与话题快速找到当地免费文字/在线帮助。",
+    "source": "Find A Helpline 国际公益心理支持目录。"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "zh": {
     "board": {
-      "eyebrow": "第 12 课时用",
+      "eyebrow": "本地足迹 · 仅你可见",
       "storageUnavailable": "这台浏览器不允许本地存储，看板读不到数据。使用无痕窗口或关闭隐私限制后重试。",
       "assess": "去做一次测评",
       "insufficient": "样本不足",
@@ -72,7 +72,7 @@
   },
   "en": {
     "board": {
-      "eyebrow": "For Lesson 12",
+      "eyebrow": "Local activity · private to you",
       "storageUnavailable": "This browser does not allow local storage, so the board cannot read data. Try a private window or turn off privacy restrictions.",
       "assess": "Take the assessment",
       "insufficient": "Not enough data",

@@ -1,30 +1,44 @@
 {
   "zh": {
     "crisis": {
-      "ariaLabel": "随时可以找的真人渠道",
-      "lead": "现在就需要真人？这几条不受筛选影响，任何页面都在。",
-      "how": "怎么找",
-      "hours": "时间",
+      "ariaLabel": "免费在线心理支持与公开社群",
+      "button": "在线支持",
+      "title": "想找免费的在线支持？",
+      "lead": "这里放了几条 24 小时可用的免费在线倾听网站与公益主页，点开即可访问。",
+      "more": "去「找到人」看智能推荐",
+      "how": "怎么进入",
+      "hours": "时段",
       "cost": "费用",
-      "source": "来源：{source}",
-      "callNow": "现在就打",
+      "source": "说明：{source}",
+      "callNow": "立即访问",
+      "openSite": "打开网站",
+      "visitPage": "访问主页",
       "kind": {
-        "hotline": "热线",
-        "in-person": "线下"
+        "website": "免费网站",
+        "facebook": "Facebook 主页",
+        "hotline": "免费热线",
+        "in-person": "线下支持"
       }
     }
   },
   "en": {
     "crisis": {
-      "ariaLabel": "Human support channels available at any time",
-      "lead": "Need a real person now? These channels are unaffected by filters and appear on every page.",
-      "how": "How to reach",
+      "ariaLabel": "Free online support and public communities",
+      "button": "Free support",
+      "title": "Looking for free online support?",
+      "lead": "Here are 24/7 free listening websites and public nonprofit pages you can open right away.",
+      "more": "Explore smart picks in Connect",
+      "how": "How to access",
       "hours": "Hours",
       "cost": "Cost",
-      "source": "Source: {source}",
-      "callNow": "Call now",
+      "source": "Note: {source}",
+      "callNow": "Open now",
+      "openSite": "Open site",
+      "visitPage": "Visit page",
       "kind": {
-        "hotline": "Hotline",
+        "website": "Free Website",
+        "facebook": "Facebook Page",
+        "hotline": "Free Hotline",
         "in-person": "In person"
       }
     }

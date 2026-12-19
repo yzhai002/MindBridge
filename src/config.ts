@@ -1,9 +1,9 @@
-export const BRAND = { name: '心桥', english: 'MindBridge', edition: '教育演示项目', subtitle: '写完，有人接住你。' };
+export const BRAND = { name: '心桥', english: 'MindBridge', edition: '个人开源小站', subtitle: '写完，有人接住你。' };
 export const PAPER = { width: 520, height: 720, left: 80, right: 80, top: 200, bottom: 80, fontSize: 18, lineHeight: 30, font: '"Diary Serif", "Noto Serif SC", serif' };
 export const THEMES = [
-  { id: 'garden', name: '花园雾蓝', label: 'GARDEN LETTER', paper: '#fcfaf3', ink: '#454b4b', accent: '#7c969c', tint: '#e3edf0', fontSize: 18 },
-  { id: 'cream', name: '奶油花笺', label: 'A LITTLE LETTER', paper: '#fff9eb', ink: '#5b4e46', accent: '#b38c7b', tint: '#f3e8dc', fontSize: 18 },
-  { id: 'moon', name: '月光信纸', label: 'UNDER THE MOON', paper: '#f5f5fb', ink: '#48475a', accent: '#9192af', tint: '#e6e5f0', fontSize: 18 },
+  { id: 'garden', name: '海盐云白', label: 'MIST PAPER', paper: '#fbfdfb', ink: '#1d2927', accent: '#2d7a78', tint: '#e4f1ef', fontSize: 18 },
+  { id: 'cream', name: '暖杏信笺', label: 'WARM PAPER', paper: '#fffcf6', ink: '#322923', accent: '#b8764f', tint: '#f6ebe0', fontSize: 18 },
+  { id: 'moon', name: '暮光柔紫', label: 'DUSK PAPER', paper: '#f9f8fe', ink: '#262538', accent: '#6868a8', tint: '#eae9f7', fontSize: 18 },
 ] as const;
 export type ThemeId = typeof THEMES[number]['id'];
 export const WEATHER = [ {id:'none',label:'未记录',icon:'minus'}, {id:'sun',label:'晴',icon:'sun'}, {id:'cloud',label:'多云',icon:'cloud'}, {id:'rain',label:'雨',icon:'rain'}, {id:'snow',label:'雪',icon:'snow'} ] as const;

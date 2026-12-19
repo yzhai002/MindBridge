@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "scale": {
+      "min": 1,
+      "max": 5,
+      "labels": ["Not at all", "Rarely", "Unsure", "Mostly true", "Very true"]
+    },
+    "method": "Each category contains 5 sub-dimensions × 10 unique items (50 questions total), scored independently from 10 to 50 with no combined grade."
+  },
+  "categories": [
+    {
+      "id": "emotion-stress",
+      "title": "Mood & Stress Panorama",
+      "short": "Mood & Stress",
+      "tagline": "Map low mood, hidden anxiety, workload pressure, and body signals",
+      "duration": "~6–8 min",
+      "accent": "teal",
+      "dimensions": [
+        {
+          "id": "em-mood",
+          "name": "Low Mood & Emotional Drain",
+          "short": "Low Mood",
+          "signal": "mood",
+          "question": "Your emotional tone and baseline energy over the past two weeks.",
+          "items": [
+            { "id": "em-mood-01", "text": "Over the past two weeks, I often felt heavy-hearted for no clear reason." },
+            { "id": "em-mood-02", "text": "Small things that used to brighten my day barely interest me lately." },
+            { "id": "em-mood-03", "text": "Even right after waking up, my emotional battery already feels half empty." },
+            { "id": "em-mood-04", "text": "Even when nothing is happening, I often feel quietly hollow or numb." },
+            { "id": "em-mood-05", "text": "A minor setback can quickly send my mood plunging." },
+            { "id": "em-mood-06", "text": "I feel closer to tears than usual, or like a knot is stuck in my chest." },
+            { "id": "em-mood-07", "text": "Putting on a cheerful face around other people leaves me exhausted." },
+            { "id": "em-mood-08", "text": "Days feel like they are on repeat, with little to look forward to tomorrow." },
+            { "id": "em-mood-09", "text": "Even after finishing something important, I barely feel any relief." },
+            { "id": "em-mood-10", "text": "This low mood has lingered for days and doesn't lift easily with distraction." }
+          ]
+        },
+        {
+          "id": "em-anxiety",
+          "name": "Anxiety & On-Edge Tension",
+          "short": "Anxiety",
+          "signal": "mood",
+          "question": "Worry loops, alertness, and tension around uncertainty.",
+          "items": [
+            { "id": "em-anx-01", "text": "I often rehearse worst-case scenarios in my head until I feel panicked." },
+            { "id": "em-anx-02", "text": "Even with nothing urgent due, my nerves feel wired and hard to unwind." },
+            { "id": "em-anx-03", "text": "A sudden notification or getting called on makes my heart jump." },
+            { "id": "em-anx-04", "text": "I double- and triple-check small details out of fear something will go wrong." },
+            { "id": "em-anx-05", "text": "When plans change unexpectedly, I quickly feel rattled or overwhelmed." },
+            { "id": "em-anx-06", "text": "I carry a nagging sense that I've forgotten something important." },
+            { "id": "em-anx-07", "text": "Making everyday choices leaves me stuck worrying I'll pick the wrong one." },
+            { "id": "em-anx-08", "text": "Several worries run in parallel in my mind, making it hard to settle down." },
+            { "id": "em-anx-09", "text": "Just thinking about upcoming tests or tasks makes my chest tighten." },
+            { "id": "em-anx-10", "text": "I get irritable, impatient, or snappy over tiny triggers more easily lately." }
+          ]
+        },
+        {
+          "id": "em-load",
+          "name": "Study & Workload Pressure",
+          "short": "Workload",
+          "signal": "stress",
+          "question": "Pressure coming from assignments, deadlines, and expectations.",
+          "items": [
+            { "id": "em-load-01", "text": "My current workload of assignments, exams, or tasks feels suffocating." },
+            { "id": "em-load-02", "text": "I feel like I'm constantly chasing deadlines with zero breathing room." },
+            { "id": "em-load-03", "text": "Opening my books, laptop, or to-do list triggers an urge to avoid it." },
+            { "id": "em-load-04", "text": "I worry my performance won't live up to parents', teachers', or peers' hopes." },
+            { "id": "em-load-05", "text": "Seeing others move faster immediately makes me feel left behind." },
+            { "id": "em-load-06", "text": "Tasks keep piling up faster than I feel able to catch up." },
+            { "id": "em-load-07", "text": "My mind often feels foggy when studying, and my efficiency has dropped." },
+            { "id": "em-load-08", "text": "Even taking a short break makes me anxious that I'm falling behind." },
+            { "id": "em-load-09", "text": "When multiple demands hit at once, I freeze up not knowing where to start." },
+            { "id": "em-load-10", "text": "The pressure right now feels heavier than what I can normally carry." }
+          ]
+        },
+        {
+          "id": "em-somatic",
+          "name": "Body Fatigue & Stress Signals",
+          "short": "Body Signals",
+          "signal": "sleep",
+          "question": "How emotional load shows up physically day to day.",
+          "items": [
+            { "id": "em-som-01", "text": "Lately my neck, shoulders, jaw, or temples often feel tight or sore." },
+            { "id": "em-som-02", "text": "Under stress, my appetite drops sharply or I find myself stress-eating." },
+            { "id": "em-som-03", "text": "I catch myself sighing often or feeling like I can't take a full deep breath." },
+            { "id": "em-som-04", "text": "When I'm tense or upset, my stomach quickly starts acting up too." },
+            { "id": "em-som-05", "text": "Even without heavy exercise, my body feels unusually heavy and sluggish." },
+            { "id": "em-som-06", "text": "Strong emotions often bring dizziness, a racing heartbeat, or sweaty palms." },
+            { "id": "em-som-07", "text": "I ignore thirst, hunger, or fatigue until my body forces me to stop." },
+            { "id": "em-som-08", "text": "Even after getting enough hours of sleep, my body still doesn't feel restored." },
+            { "id": "em-som-09", "text": "Noise, bright lights, or crowded rooms wear me out faster than usual." },
+            { "id": "em-som-10", "text": "By evening, physical exhaustion drags my mood down all at once." }
+          ]
+        },
+        {
+          "id": "em-worth",
+          "name": "Self-Criticism & Self-Worth",
+          "short": "Self-Worth",
+          "signal": "mood",
+          "question": "How you speak to yourself when you stumble or fall short.",
+          "items": [
+            { "id": "em-wor-01", "text": "When something goes slightly wrong, I replay it and blame myself harshly." },
+            { "id": "em-wor-02", "text": "I struggle to accept compliments and assume people are just being polite." },
+            { "id": "em-wor-03", "text": "I routinely compare my weakest traits against other people's highlights." },
+            { "id": "em-wor-04", "text": "After a small mistake, I think “How could I mess even this up?” for hours." },
+            { "id": "em-wor-05", "text": "I feel like I only deserve approval when my results look impressive." },
+            { "id": "em-wor-06", "text": "An inner critic constantly magnifies my flaws and downplays my effort." },
+            { "id": "em-wor-07", "text": "When things go sideways, my first instinct is to assume I'm not good enough." },
+            { "id": "em-wor-08", "text": "I often feel a step behind peers my age in capability or confidence." },
+            { "id": "em-wor-09", "text": "When I'm struggling, I resent myself for not being tougher." },
+            { "id": "em-wor-10", "text": "I find it hard to treat myself with the kindness I'd offer a close friend." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sleep-rhythm",
+      "title": "Sleep & Circadian Rhythm",
+      "short": "Sleep Rhythm",
+      "tagline": "Check bedtime racing thoughts, night waking, habits, and daytime energy",
+      "duration": "~6–8 min",
+      "accent": "indigo",
+      "dimensions": [
+        {
+          "id": "sl-onset",
+          "name": "Sleep Onset & Bedtime Rumination",
+          "short": "Falling Asleep",
+          "signal": "sleep",
+          "question": "How easily your mind slows down once you get into bed.",
+          "items": [
+            { "id": "sl-on-01", "text": "It regularly takes me more than 30 minutes to actually fall asleep." },
+            { "id": "sl-on-02", "text": "Unfinished thoughts from the day replay nonstop as soon as the lights go out." },
+            { "id": "sl-on-03", "text": "The harder I tell myself to fall asleep fast, the more wide awake I get." },
+            { "id": "sl-on-04", "text": "I keep checking the clock in bed and calculating how little sleep is left." },
+            { "id": "sl-on-05", "text": "Late at night, old regrets or awkward moments resurface and stir me up." },
+            { "id": "sl-on-06", "text": "My body feels exhausted, yet my brain runs like a radio with no off switch." },
+            { "id": "sl-on-07", "text": "Whenever something big is scheduled tomorrow, I almost always sleep poorly." },
+            { "id": "sl-on-08", "text": "I toss and turn in bed unable to find a comfortable position." },
+            { "id": "sl-on-09", "text": "Even before bedtime, I start worrying that tonight will be another bad night." },
+            { "id": "sl-on-10", "text": "I often need long audio tracks or sheer exhaustion before I drift off." }
+          ]
+        },
+        {
+          "id": "sl-maintain",
+          "name": "Night Waking & Restless Sleep",
+          "short": "Night Waking",
+          "signal": "sleep",
+          "question": "Continuity and depth of your sleep through the night.",
+          "items": [
+            { "id": "sl-ma-01", "text": "I wake up once or several times in the middle of the night for no clear reason." },
+            { "id": "sl-ma-02", "text": "Once I wake up at night, it takes a long time to fall back asleep." },
+            { "id": "sl-ma-03", "text": "I sleep so lightly that tiny sounds or faint light easily wake me." },
+            { "id": "sl-ma-04", "text": "I dream nonstop all night and wake up feeling like I barely rested." },
+            { "id": "sl-ma-05", "text": "Tense, anxious, or chase-style dreams occasionally jolt me awake." },
+            { "id": "sl-ma-06", "text": "I often wake up well before my alarm and can't settle back to sleep." },
+            { "id": "sl-ma-07", "text": "When I wake at night, I reach for my phone and end up wide awake." },
+            { "id": "sl-ma-08", "text": "I rarely experience deep, uninterrupted sleep from night to morning." },
+            { "id": "sl-ma-09", "text": "I wake up with a dry mouth, heavy head, or stiff neck." },
+            { "id": "sl-ma-10", "text": "Overall, I feel dissatisfied with the quality of my sleep lately." }
+          ]
+        },
+        {
+          "id": "sl-daytime",
+          "name": "Daytime Fatigue & Low Buffer",
+          "short": "Daytime Energy",
+          "signal": "sleep",
+          "question": "How poor sleep carries over into daytime alertness and mood.",
+          "items": [
+            { "id": "sl-da-01", "text": "Getting out of bed is a battle that takes multiple snoozed alarms." },
+            { "id": "sl-da-02", "text": "I fight heavy eyelids and zoning out during classes or work sessions." },
+            { "id": "sl-da-03", "text": "I rely more and more on coffee, strong tea, or sugar just to get through the day." },
+            { "id": "sl-da-04", "text": "After bad sleep, my memory and reaction time noticeably slow down." },
+            { "id": "sl-da-05", "text": "On low-sleep days, my patience vanishes and emotions feel amplified." },
+            { "id": "sl-da-06", "text": "Afternoon naps run too long and leave me groggier than before." },
+            { "id": "sl-da-07", "text": "My eyes feel dry and strained, making it hard to focus on screens or pages." },
+            { "id": "sl-da-08", "text": "Sitting quietly or riding transit for ten minutes makes me nod off." },
+            { "id": "sl-da-09", "text": "Being too sleepy in the day forces me to push tasks into late nights." },
+            { "id": "sl-da-10", "text": "I regularly sleep at least an hour less than my body truly needs." }
+          ]
+        },
+        {
+          "id": "sl-habits",
+          "name": "Bedtime Habits & Screen Pull",
+          "short": "Bedtime Habits",
+          "signal": "stress",
+          "question": "Revenge bedtime procrastination and wind-down routines.",
+          "items": [
+            { "id": "sl-ha-01", "text": "Even when I'm visibly sleepy, I can't bring myself to put my phone down." },
+            { "id": "sl-ha-02", "text": "Late night feels like the only time that truly belongs to me, so I stay up." },
+            { "id": "sl-ha-03", "text": "I scroll videos, chats, or feeds in the dark for over 30 minutes in bed." },
+            { "id": "sl-ha-04", "text": "Seeing intense posts or messages before bed keeps my mind revved up." },
+            { "id": "sl-ha-05", "text": "I keep working, reviewing problems, or planning tomorrow right up to bedtime." },
+            { "id": "sl-ha-06", "text": "I study, eat, or binge shows in bed, so my brain doesn't link bed with sleep." },
+            { "id": "sl-ha-07", "text": "I sometimes drink caffeinated tea, coffee, or soda late in the afternoon or evening." },
+            { "id": "sl-ha-08", "text": "I have no wind-down routine—I jump straight from full speed into bed." },
+            { "id": "sl-ha-09", "text": "Light, room temperature, or background noise often disrupts my sleep setup." },
+            { "id": "sl-ha-10", "text": "Knowing tomorrow will hurt doesn't stop me from repeating the same late night." }
+          ]
+        },
+        {
+          "id": "sl-rhythm",
+          "name": "Irregular Schedule & Catch-up Cycles",
+          "short": "Schedule",
+          "signal": "sleep",
+          "question": "Consistency of your biological clock across weekdays and weekends.",
+          "items": [
+            { "id": "sl-rh-01", "text": "My bedtime swings wildly from night to night, often by two hours or more." },
+            { "id": "sl-rh-02", "text": "I scrape by on weekdays and then sleep until noon or afternoon on weekends." },
+            { "id": "sl-rh-03", "text": "Sunday nights are extra hard to sleep, leaving Monday feeling like jet lag." },
+            { "id": "sl-rh-04", "text": "I often skip breakfast or eat meals at erratic hours along with my sleep." },
+            { "id": "sl-rh-05", "text": "I get very little natural daylight and spend most of the day indoors." },
+            { "id": "sl-rh-06", "text": "My brain wakes up and feels sharpest late at night rather than daytime." },
+            { "id": "sl-rh-07", "text": "Whenever a break or holiday starts, my sleep quickly drifts past midnight." },
+            { "id": "sl-rh-08", "text": "When I try to fix my schedule, it usually snaps back within two or three days." },
+            { "id": "sl-rh-09", "text": "Going to bed overly full from late snacks—or hungry—has become common." },
+            { "id": "sl-rh-10", "text": "My daily rhythm feels out of sync, leaving me in chronic sleep debt." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationships",
+      "title": "Relationships & Connection",
+      "short": "Relationships",
+      "tagline": "Explore social fatigue, loneliness, boundaries, peers, and family",
+      "duration": "~6–8 min",
+      "accent": "rose",
+      "dimensions": [
+        {
+          "id": "re-social",
+          "name": "Social Anxiety & Self-Consciousness",
+          "short": "Social Ease",
+          "signal": "peer",
+          "question": "Tension and overthinking in groups and everyday social moments.",
+          "items": [
+            { "id": "re-so-01", "text": "In crowds or unfamiliar groups, I feel stiff and unsure how to act." },
+            { "id": "re-so-02", "text": "After hanging out, I replay everything I said worrying I sounded awkward." },
+            { "id": "re-so-03", "text": "When a message goes unanswered for a while, I wonder if they're annoyed with me." },
+            { "id": "re-so-04", "text": "Speaking up or presenting in front of a group makes my mind go blank." },
+            { "id": "re-so-05", "text": "A casual remark or glance from someone can stay stuck in my head for days." },
+            { "id": "re-so-06", "text": "In group chats, I often type out a long reply and then delete all of it." },
+            { "id": "re-so-07", "text": "Even greeting acquaintances makes me rehearse what to say beforehand." },
+            { "id": "re-so-08", "text": "After socializing, I need long stretches alone just to recover my energy." },
+            { "id": "re-so-09", "text": "When people laugh together nearby, I feel like an outsider looking in." },
+            { "id": "re-so-10", "text": "To avoid awkwardness, I increasingly turn down social invitations." }
+          ]
+        },
+        {
+          "id": "re-lonely",
+          "name": "Loneliness & Opening Up",
+          "short": "Loneliness",
+          "signal": "peer",
+          "question": "Feeling understood and having safe people to confide in.",
+          "items": [
+            { "id": "re-lo-01", "text": "It's hard to find someone in my daily circle I can be fully honest with." },
+            { "id": "re-lo-02", "text": "Even surrounded by people, a sudden wave of loneliness often hits me." },
+            { "id": "re-lo-03", "text": "When I'm hurting, my first instinct is to hide rather than tell a friend." },
+            { "id": "re-lo-04", "text": "I worry that sharing heavy feelings will make me a burden to others." },
+            { "id": "re-lo-05", "text": "I doubt people would really understand even if I tried to explain." },
+            { "id": "re-lo-06", "text": "I scroll through my contacts and still don't know who feels safe to text." },
+            { "id": "re-lo-07", "text": "Seeing lively group hangouts on social feeds deepens my sense of isolation." },
+            { "id": "re-lo-08", "text": "I'm used to playing the steady, capable one and feel uneasy showing vulnerability." },
+            { "id": "re-lo-09", "text": "It's been a long time since I had an unfiltered, deeply reassuring talk." },
+            { "id": "re-lo-10", "text": "Part of me hopes someone notices I'm struggling, yet I avoid giving any hint." }
+          ]
+        },
+        {
+          "id": "re-boundary",
+          "name": "Boundaries & People-Pleasing",
+          "short": "Boundaries",
+          "signal": "peer",
+          "question": "Balancing your own needs with the fear of upsetting others.",
+          "items": [
+            { "id": "re-bo-01", "text": "When someone asks a favor that stretches me thin, I struggle to say no." },
+            { "id": "re-bo-02", "text": "I swallow my real frustration just to keep things smooth on the surface." },
+            { "id": "re-bo-03", "text": "When someone nearby is in a bad mood, I automatically wonder if I caused it." },
+            { "id": "re-bo-04", "text": "I put everyone else's comfort and timing first and leave myself last." },
+            { "id": "re-bo-05", "text": "Even when turning someone down is completely fair, I feel guilty afterward." },
+            { "id": "re-bo-06", "text": "In groups, I end up absorbing extra chores or responsibility that aren't mine." },
+            { "id": "re-bo-07", "text": "When someone makes a joke that crosses a line, I just laugh it off awkwardly." },
+            { "id": "re-bo-08", "text": "I'm so afraid of letting people down that I sacrifice my own rest and time." },
+            { "id": "re-bo-09", "text": "Asking for what I need in a relationship feels uncomfortable or selfish." },
+            { "id": "re-bo-10", "text": "I give a lot yet feel drained and resentful because I never voice my limits." }
+          ]
+        },
+        {
+          "id": "re-conflict",
+          "name": "Peer Friction & Trust",
+          "short": "Peer Trust",
+          "signal": "peer",
+          "question": "Distance, friction, or insecurity inside friendships and peer groups.",
+          "items": [
+            { "id": "re-co-01", "text": "An unspoken distance has grown between me and a friend I care about." },
+            { "id": "re-co-02", "text": "I sometimes worry about being left out, sidelined, or talked about behind my back." },
+            { "id": "re-co-03", "text": "A minor disagreement makes me fear the whole friendship might be over." },
+            { "id": "re-co-04", "text": "I hold back trust because I worry opening up could be used against me." },
+            { "id": "re-co-05", "text": "When a close friend bonds closely with someone else, I feel uneasy or left out." },
+            { "id": "re-co-06", "text": "When misunderstandings happen, I pull away instead of talking them through." },
+            { "id": "re-co-07", "text": "I feel like I'm running out of shared ground with people I used to be close to." },
+            { "id": "re-co-08", "text": "Some relationships feel draining, yet I find it hard to step back." },
+            { "id": "re-co-09", "text": "Tension with roommates, classmates, or teammates takes up a lot of headspace." },
+            { "id": "re-co-10", "text": "I envy effortless, relaxed friendships and wonder if I'll ever have that." }
+          ]
+        },
+        {
+          "id": "re-family",
+          "name": "Family Expectations & Dialogue",
+          "short": "Family",
+          "signal": "stress",
+          "question": "Pressure, warmth, and emotional safety in conversations at home.",
+          "items": [
+            { "id": "re-fa-01", "text": "Family talks focus mostly on grades or results rather than how I'm really doing." },
+            { "id": "re-fa-02", "text": "Conversations with parents quickly turn into lectures or arguments." },
+            { "id": "re-fa-03", "text": "Being compared to relatives or peers at home stings deeply." },
+            { "id": "re-fa-04", "text": "I hesitate to show vulnerability at home for fear of being told I'm overreacting." },
+            { "id": "re-fa-05", "text": "A tense or chilly mood at home makes it hard to relax even in my own room." },
+            { "id": "re-fa-06", "text": "High family expectations leave me feeling trapped between duty and exhaustion." },
+            { "id": "re-fa-07", "text": "To keep the peace, I mostly share good news and hide everything that hurts." },
+            { "id": "re-fa-08", "text": "When my views differ from my family's, I rarely feel genuinely heard." },
+            { "id": "re-fa-09", "text": "My family's own worries spill onto me and add extra weight to my shoulders." },
+            { "id": "re-fa-10", "text": "I wish I could talk openly with my family, but it feels like a wall is between us." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focus-growth",
+      "title": "Focus, Burnout & Growth",
+      "short": "Focus & Growth",
+      "tagline": "Unpack procrastination, distraction, perfectionism, and lost drive",
+      "duration": "~6–8 min",
+      "accent": "amber",
+      "dimensions": [
+        {
+          "id": "fg-procrast",
+          "name": "Procrastination & Startup Friction",
+          "short": "Procrastination",
+          "signal": "stress",
+          "question": "The invisible resistance between intending to act and actually starting.",
+          "items": [
+            { "id": "fg-pr-01", "text": "I put off important tasks until last-minute panic finally forces me to move." },
+            { "id": "fg-pr-02", "text": "I love making neat plans, yet I stall right at step one when it's time to begin." },
+            { "id": "fg-pr-03", "text": "Before starting real work, I tidy up or scroll “just five minutes” to get ready." },
+            { "id": "fg-pr-04", "text": "Whenever a task feels big or unclear, my brain immediately looks for an escape." },
+            { "id": "fg-pr-05", "text": "Procrastinating doesn't even feel fun—I scroll while feeling guilty the whole time." },
+            { "id": "fg-pr-06", "text": "I regret delaying every time, yet repeat the exact same loop on the next task." },
+            { "id": "fg-pr-07", "text": "I often use “I'm not ready yet” to justify pushing off action." },
+            { "id": "fg-pr-08", "text": "Even a ten-minute chore can sit on my list for days untouched." },
+            { "id": "fg-pr-09", "text": "The more I care about doing something well, the harder it is to start." },
+            { "id": "fg-pr-10", "text": "Wanting to act yet feeling stuck in place is one of my biggest drains lately." }
+          ]
+        },
+        {
+          "id": "fg-attention",
+          "name": "Distraction & Information Overload",
+          "short": "Focus",
+          "signal": "stress",
+          "question": "How constant notifications and context-switching affect deep focus.",
+          "items": [
+            { "id": "fg-at-01", "text": "Within ten minutes of studying or reading, my hand drifts back to my phone." },
+            { "id": "fg-at-02", "text": "I keep a dozen tabs open at once and end up finishing none of them deeply." },
+            { "id": "fg-at-03", "text": "My eyes scan pages or lectures while my brain retains almost nothing." },
+            { "id": "fg-at-04", "text": "Long short-video sessions leave my head buzzing and harder to focus afterward." },
+            { "id": "fg-at-05", "text": "One tiny sound or message ping completely shatters my train of thought." },
+            { "id": "fg-at-06", "text": "It feels harder than before to stay patient through a long video or book chapter." },
+            { "id": "fg-at-07", "text": "Random unrelated thoughts constantly pull me away from what I'm doing." },
+            { "id": "fg-at-08", "text": "Taking in so many feeds and updates leaves my mental bandwidth maxed out." },
+            { "id": "fg-at-09", "text": "I switch screens to do one quick thing and immediately forget what I came for." },
+            { "id": "fg-at-10", "text": "I miss losing track of time in deep flow, and rarely reach it anymore." }
+          ]
+        },
+        {
+          "id": "fg-perfect",
+          "name": "Perfectionism & Overthinking",
+          "short": "Perfectionism",
+          "signal": "mood",
+          "question": "All-or-nothing standards that create extra mental friction.",
+          "items": [
+            { "id": "fg-pe-01", "text": "If something isn't close to flawless, it feels like the whole effort failed." },
+            { "id": "fg-pe-02", "text": "I burn hours polishing tiny details nobody else would ever notice." },
+            { "id": "fg-pe-03", "text": "Fear of looking clumsy stops me from trying new things I'm curious about." },
+            { "id": "fg-pe-04", "text": "When one item on my schedule slips, I feel like the whole day is ruined." },
+            { "id": "fg-pe-05", "text": "The standards I hold myself to are far harsher than what I expect from friends." },
+            { "id": "fg-pe-06", "text": "After finishing something, my eyes lock onto the flaws instead of the progress." },
+            { "id": "fg-pe-07", "text": "I already criticize my imaginary mistakes before I even take the first step." },
+            { "id": "fg-pe-08", "text": "I know “done beats perfect” in theory, yet still can't let go in practice." },
+            { "id": "fg-pe-09", "text": "Pressure to excel turns hobbies I used to enjoy into stressful obligations." },
+            { "id": "fg-pe-10", "text": "More energy goes into mental tug-of-war than into actually moving forward." }
+          ]
+        },
+        {
+          "id": "fg-drive",
+          "name": "Lost Drive & Direction Fog",
+          "short": "Motivation",
+          "signal": "mood",
+          "question": "Clarity of purpose, inner spark, and sense of momentum.",
+          "items": [
+            { "id": "fg-dr-01", "text": "Lately I often wonder what all this daily busyness is actually for." },
+            { "id": "fg-dr-02", "text": "My picture of who I want to become or which path fits me feels blurry." },
+            { "id": "fg-dr-03", "text": "Life feels like checking boxes on someone else's script without real spark." },
+            { "id": "fg-dr-04", "text": "Seeing peers who seem sure of their goals makes me feel lost and rushed." },
+            { "id": "fg-dr-05", "text": "Goals that used to excite me now feel strangely flat when I think about them." },
+            { "id": "fg-dr-06", "text": "I'm stuck in between—not wanting to give up, yet unable to feel fired up." },
+            { "id": "fg-dr-07", "text": "Even when free time opens up, I don't know what would actually feel fulfilling." },
+            { "id": "fg-dr-08", "text": "Pushing hard without visible payoff makes me feel like quitting." },
+            { "id": "fg-dr-09", "text": "Small wins barely register because the finish line still feels miles away." },
+            { "id": "fg-dr-10", "text": "I want something that genuinely lights me up, but have no clue where to look." }
+          ]
+        },
+        {
+          "id": "fg-recovery",
+          "name": "Rest Guilt & Self-Care",
+          "short": "Recovery",
+          "signal": "sleep",
+          "question": "Giving yourself permission to recharge without guilt.",
+          "items": [
+            { "id": "fg-re-01", "text": "Whenever free time isn't spent “improving myself”, guilt creeps right in." },
+            { "id": "fg-re-02", "text": "My breaks mostly mean lying down scrolling, which leaves me more tired." },
+            { "id": "fg-re-03", "text": "It's been a while since I did something purely for fun with zero payoff." },
+            { "id": "fg-re-04", "text": "I rarely step outside for a walk, movement, or fresh air to clear my head." },
+            { "id": "fg-re-05", "text": "Even when sick or wiped out, I struggle to take a guilt-free half-day off." },
+            { "id": "fg-re-06", "text": "I tend to keep pushing until burnout forces me to crash and stop." },
+            { "id": "fg-re-07", "text": "Outside of screens, I'm unsure what reliably helps me recharge my batteries." },
+            { "id": "fg-re-08", "text": "When emotions spike, I lack simple go-to habits to pause and reset." },
+            { "id": "fg-re-09", "text": "Deep down I treat resting like slacking off rather than fuel to keep going." },
+            { "id": "fg-re-10", "text": "Looking back at the past month, I haven't given myself nearly enough gentle care." }
+          ]
+        }
+      ]
+    }
+  ]
+}

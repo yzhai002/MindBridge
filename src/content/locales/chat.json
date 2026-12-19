@@ -1,13 +1,21 @@
 {
   "zh": {
     "chat": {
-      "eyebrow": "02 · 被陪伴",
-      "title": "给小桥写一封信",
-      "hint": "写多少都行，也可以只写一句。小桥不会评判你，也不会把你的话传给任何人。",
-      "newChat": "另起一封信",
-      "history": "之前的信",
-      "placeholder": "今天，有什么想留下？",
-      "send": "寄出这封信",
+      "eyebrow": "被陪伴 · 给小桥写信",
+      "title": "给小桥写封信",
+      "hint": "写一句或者写一段都可以，小桥会安静听完并回复你。",
+      "newChat": "写一封新信",
+      "history": "往期信件",
+      "placeholder": "最近有什么事，一直在脑子里打转？",
+      "send": "寄出",
+      "sendShortcut": "Ctrl / ⌘ + Enter 发送",
+      "startersTitle": "不知从哪开头？点一句试试：",
+      "starters": [
+        "最近事情堆在一起，总觉得喘不过气",
+        "晚上脑子停不下来，总是睡不好",
+        "好像也没发生什么大事，但就是有点低落",
+        "和身边人有点疏远，不太敢开口说心里话"
+      ],
       "waiting": "小桥正在读你的信…",
       "checkingService": "正在确认模型服务状态…",
       "emptyHint": "写多少都行，也可以只写一句。小桥不会评判你；它唯一的用处是把话说回来，并在你需要的时候把真人递给你。",
@@ -92,13 +100,21 @@
   },
   "en": {
     "chat": {
-      "eyebrow": "02 · Be heard",
+      "eyebrow": "Be Heard · Write to Xiaoqiao",
       "title": "Write a letter to Xiaoqiao",
-      "hint": "Write as much or as little as you like, even one sentence. Xiaoqiao will not judge you or pass your words to anyone else.",
-      "newChat": "Start another letter",
-      "history": "Earlier letters",
-      "placeholder": "What would you like to leave here today?",
-      "send": "Send this letter",
+      "hint": "One sentence or a whole paragraph—Xiaoqiao listens without judgment.",
+      "newChat": "New letter",
+      "history": "Past letters",
+      "placeholder": "What has been sitting on your mind lately?",
+      "send": "Send",
+      "sendShortcut": "Ctrl / ⌘ + Enter to send",
+      "startersTitle": "Not sure how to start? Try one:",
+      "starters": [
+        "Everything feels piled up and I can't catch my breath",
+        "My mind won't slow down at night and sleep feels rough",
+        "Nothing huge happened, I just feel quietly drained",
+        "I feel a bit distant from people around me lately"
+      ],
       "waiting": "Xiaoqiao is reading your letter…",
       "checkingService": "Checking the model service…",
       "emptyHint": "Write as much or as little as you like, even one sentence. Xiaoqiao will not judge you; it only helps you find your words and connects you with a real person when you need one.",

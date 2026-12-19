@@ -14,7 +14,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node scripts/acceptance.mjs",
     "test:regression": "node scripts/regression.mjs",
-    "assets:generate": "node scripts/generate-assets.mjs"
+    "assets:generate": "node scripts/generate-assets.mjs",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -43,6 +44,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
@@ -50,6 +52,7 @@
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "6.0.2",
+    "cf": "^1.2.0",
     "sharp": "^0.35.5",
     "tailwindcss": "4.2.1",
     "tsx": "^4.23.15",

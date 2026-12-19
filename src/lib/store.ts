@@ -72,6 +72,23 @@ export const markReportRead = (id: string) => {
   return true;
 };
 export const latestReport = () => loadReports()[0]?.report;
+export const latestReportForCategory = (categoryId: string) =>
+  loadReports().find(r => r.report.categoryId === categoryId)?.report;
+
+export const loadAssessDraft = (categoryId: string): Answers => {
+  const all = read<Record<string, Answers>>('assess_drafts', {});
+  return all[categoryId] ?? {};
+};
+export const saveAssessDraft = (categoryId: string, answers: Answers) => {
+  const all = read<Record<string, Answers>>('assess_drafts', {});
+  all[categoryId] = answers;
+  write('assess_drafts', all);
+};
+export const clearAssessDraft = (categoryId: string) => {
+  const all = read<Record<string, Answers>>('assess_drafts', {});
+  delete all[categoryId];
+  write('assess_drafts', all);
+};
 
 export const loadConversations = () => read<Conversation[]>('conversations', []);
 export const activeConversation = () => loadConversations()[0];
@@ -96,6 +113,9 @@ export function log(type: EventType, meta?: LogEvent['meta']) {
 export const consentState = () => read<{ accepted: boolean; at: string }>('consent', { accepted: false, at: '' });
 export const acceptConsent = () => { write('consent', { accepted: true, at: new Date().toISOString() }); log('consent_accept'); };
 export const withdrawConsent = () => write('consent', { accepted: false, at: '' });
+
+export const loadDismissedResources = (): string[] => read<string[]>('dismissed_resources', []);
+export const saveDismissedResources = (ids: string[]) => write('dismissed_resources', [...new Set(ids)]);
 
 export function exportAll(language: Language = loadSettings().language) {
   return JSON.stringify({
