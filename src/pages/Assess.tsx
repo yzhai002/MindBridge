@@ -25,6 +25,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Crosshair,
   Heart,
   Info,
   Keyboard,
@@ -80,8 +81,10 @@ export default function Assess() {
   const [noticeMissing, setNoticeMissing] = useState<number | null>(null);
   const [consent, setConsent] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
+  const [pulseItemId, setPulseItemId] = useState<string | null>(null);
   const started = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const syncCat = () => {
@@ -146,29 +149,100 @@ export default function Assess() {
     });
     setNoticeMissing(null);
 
-    // Gently advance active highlight to the next item
+    // Gently advance active highlight to the next item & keep it visible
     const idx = visibleItemIds.indexOf(id);
     if (idx >= 0 && idx + 1 < visibleItemIds.length) {
-      setActiveItemId(visibleItemIds[idx + 1]);
+      const nextId = visibleItemIds[idx + 1];
+      setActiveItemId(nextId);
+      requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(`[data-q-id="${nextId}"]`);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 96 || rect.top < 140) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
     }
   };
 
-  // Keyboard 1–5 quick answer for the currently active question
+  const scrollToItem = (itemId: string) => {
+    setActiveItemId(itemId);
+    setPulseItemId(itemId);
+    setTimeout(() => setPulseItemId(prev => (prev === itemId ? null : prev)), 1100);
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`[data-q-id="${itemId}"]`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  };
+
+  const jumpToNextUnanswered = () => {
+    for (let di = 0; di < category.dimensions.length; di++) {
+      const missingItem = category.dimensions[di].items.find(item => answers[item.id] === undefined);
+      if (missingItem) {
+        if (!viewAll && step !== di) setStep(di);
+        scrollToItem(missingItem.id);
+        return;
+      }
+    }
+  };
+
+  // Keyboard navigation: 1–5 answer, ↑/↓ (or j/k) move question, ←/→ switch dimension in step mode
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (consent) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+
       const num = Number(e.key);
       if (num >= bank.meta.scale.min && num <= bank.meta.scale.max && effectiveActiveId) {
         e.preventDefault();
         set(effectiveActiveId, num);
+        return;
+      }
+
+      if ((e.key === 'ArrowDown' || e.key === 'j') && visibleItemIds.length > 0) {
+        e.preventDefault();
+        const curIdx = effectiveActiveId ? visibleItemIds.indexOf(effectiveActiveId) : -1;
+        const nextId = visibleItemIds[Math.min(visibleItemIds.length - 1, curIdx + 1)];
+        if (nextId) scrollToItem(nextId);
+        return;
+      }
+      if ((e.key === 'ArrowUp' || e.key === 'k') && visibleItemIds.length > 0) {
+        e.preventDefault();
+        const curIdx = effectiveActiveId ? visibleItemIds.indexOf(effectiveActiveId) : 0;
+        const prevId = visibleItemIds[Math.max(0, curIdx - 1)];
+        if (prevId) scrollToItem(prevId);
+        return;
+      }
+      if (!viewAll && e.key === 'ArrowRight' && step < category.dimensions.length - 1) {
+        e.preventDefault();
+        goStep(step + 1);
+        return;
+      }
+      if (!viewAll && e.key === 'ArrowLeft' && step > 0) {
+        e.preventDefault();
+        goStep(step - 1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   });
+
+  const onFormTouchStart = (e: React.TouchEvent<HTMLFormElement>) => {
+    if (viewAll || e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const onFormTouchEnd = (e: React.TouchEvent<HTMLFormElement>) => {
+    if (viewAll || !touchStartRef.current || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && step < category.dimensions.length - 1) goStep(step + 1);
+    else if (dx > 0 && step > 0) goStep(step - 1);
+  };
 
   const resetCurrentDraft = () => {
     clearAssessDraft(rawCategory.id);
@@ -276,6 +350,11 @@ export default function Assess() {
             <span className="mb-assess-count">{t('assess.progress', { done: formatNumber(done), total: formatNumber(total) })}</span>
           </div>
           <div className="mb-assess-bar-right">
+            {done > 0 && done < total && (
+              <button type="button" className="mb-jump-unanswered" onClick={jumpToNextUnanswered}>
+                <Crosshair size={12} />{t('assess.jumpUnanswered')}
+              </button>
+            )}
             {done > 0 && (
               <button type="button" className="mb-clear-draft" onClick={resetCurrentDraft}>
                 <RotateCcw size={12} />{t('assess.clearDraft')}
@@ -341,9 +420,16 @@ export default function Assess() {
           </span>
         </p>
         <span className="mb-kbd-hint"><Keyboard size={13} />{t('assess.kbdHint')}</span>
+        {!viewAll && <span className="mb-swipe-hint">{t('assess.swipeHint')}</span>}
       </div>
 
-      <form ref={formRef} className="mb-quiz" onSubmit={e => { e.preventDefault(); submit(); }}>
+      <form
+        ref={formRef}
+        className="mb-quiz"
+        onTouchStart={onFormTouchStart}
+        onTouchEnd={onFormTouchEnd}
+        onSubmit={e => { e.preventDefault(); submit(); }}
+      >
         {visibleDimensions.map(({ d, di }) => (
           <fieldset key={d.id}>
             <div className="mb-fieldset-head">
@@ -355,10 +441,12 @@ export default function Assess() {
             </div>
             {d.items.map((item, idx) => {
               const isFocused = effectiveActiveId === item.id;
+              const isPulsed = pulseItemId === item.id;
               return (
                 <div
-                  className={`mb-item${isFocused ? ' focused' : ''}`}
+                  className={`mb-item${isFocused ? ' focused' : ''}${isPulsed ? ' pulsed' : ''}`}
                   key={item.id}
+                  data-q-id={item.id}
                   onClick={() => setActiveItemId(item.id)}
                 >
                   <p><span className="mb-q-num">{formatNumber(di * perDim + idx + 1)}.</span> {item.text}</p>
@@ -398,8 +486,11 @@ export default function Assess() {
         <div className="mb-quiz-foot">
           {noticeMissing !== null && (
             <div className="mb-notice" role="status">
-              {t(noticeMissing === 1 ? 'assess.unfinishedOne' : 'assess.unfinishedMany', { n: formatNumber(noticeMissing) })}
-              <button type="button" onClick={requestFinish}>{copy.assess.skipIncomplete}</button>
+              <span>{t(noticeMissing === 1 ? 'assess.unfinishedOne' : 'assess.unfinishedMany', { n: formatNumber(noticeMissing) })}</span>
+              <div className="mb-notice-actions">
+                <button type="button" onClick={jumpToNextUnanswered}>{t('assess.jumpUnanswered')}</button>
+                <button type="button" onClick={requestFinish}>{copy.assess.skipIncomplete}</button>
+              </div>
             </div>
           )}
 

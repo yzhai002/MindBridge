@@ -5,10 +5,28 @@ import { ConsentGate } from '../components/Consent';
 import { useContent, useI18n } from '../lib/i18n';
 import { detectRisk, demoReply, demoReplyKey, localizedMessageText, LIMITS, messageTierId, type Channel, type GuardrailContent, type RiskTier } from '../lib/guardrails';
 import { probeService, sendTurn, type ServiceMode } from '../lib/ai';
-import { acceptConsent, activeConversation, consentState, loadReports, log, newConversation, saveConversation, loadConversations, type ChatMessage, type Conversation, type Settings } from '../lib/store';
+import { downloadLetterMarkdown, downloadLetterPng } from '../lib/letterCard';
+import {
+  acceptConsent,
+  activeConversation,
+  clearTalkDraft,
+  consentState,
+  deleteConversation,
+  loadConversations,
+  loadReports,
+  loadTalkDraft,
+  log,
+  newConversation,
+  saveConversation,
+  saveTalkDraft,
+  type ChatMessage,
+  type Conversation,
+  type Settings,
+  type TalkStyle,
+} from '../lib/store';
 import { dimensionMax, localizeDimension, type AssessmentBank, type QuestionBank, type RuleBook } from '../lib/scoring';
 import { sound } from '../sound';
-import { Send, Plus, Sparkles, ShieldAlert, Feather, X } from 'lucide-react';
+import { Send, Plus, Sparkles, ShieldAlert, Feather, X, Trash2, Search, ImageDown, FileText, Check } from 'lucide-react';
 
 const now = () => new Date().toISOString();
 const charCount = (value: string) => Array.from(value).length;
@@ -58,16 +76,20 @@ export default function Talk({ settings }: { settings: Settings }) {
 
   const [convo, setConvo] = useState<Conversation>(initial);
   const [reportContext, setReportContext] = useState<string | null>(() => initialReportContext?.summary ?? null);
+  const [style, setStyle] = useState<TalkStyle>('listen');
   const [draft, setDraft] = useState(() =>
     initialReportContext
       ? t('chat.reportContextDraft', { category: initialReportContext.catName, top: initialReportContext.topName })
-      : '',
+      : loadTalkDraft(),
   );
   const [busy, setBusy] = useState(false);
+  const [streamingText, setStreamingText] = useState('');
   const [mode, setMode] = useState<ServiceMode | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [list, setList] = useState<Conversation[]>(() => loadConversations());
+  const [searchQuery, setSearchQuery] = useState('');
+  const [exportedTag, setExportedTag] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
@@ -75,7 +97,12 @@ export default function Talk({ settings }: { settings: Settings }) {
   useEffect(() => {
     if (convo.messages.length === 0 && !busy) return;
     endRef.current?.scrollIntoView({ behavior: settings.reducedMotion ? 'auto' : 'smooth', block: 'end' });
-  }, [convo.messages, busy, settings.reducedMotion]);
+  }, [convo.messages, busy, streamingText, settings.reducedMotion]);
+
+  // Auto-save compose draft locally so switching routes never loses half-written letters
+  useEffect(() => {
+    saveTalkDraft(draft);
+  }, [draft]);
 
   const stamp = (iso: string) => formatDate(iso, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const serial = (index: number) => `№ ${formatNumber(index + 1, { minimumIntegerDigits: 2, useGrouping: false })}`;
@@ -111,6 +138,7 @@ export default function Talk({ settings }: { settings: Settings }) {
       update({ ...convo, messages: [...withUser, blocked] });
       log('talk_blocked', { tier: risk.tier ?? 'unknown', from: 'client' });
       setDraft('');
+      clearTalkDraft();
       setNotice(null);
       return;
     }
@@ -118,7 +146,9 @@ export default function Talk({ settings }: { settings: Settings }) {
     if (!consentState().accepted) { setConsentFor(text); return; }
 
     setBusy(true);
+    setStreamingText('');
     setDraft('');
+    clearTalkDraft();
     setNotice(null);
     update({ ...convo, messages: withUser });
     try {
@@ -126,6 +156,8 @@ export default function Talk({ settings }: { settings: Settings }) {
         text,
         history: history.map(message => ({ role: message.role, text: message.text })),
         locale,
+        style,
+        onDelta: partial => setStreamingText(partial),
         ...(reportContext ? { context: reportContext } : {}),
         ...(convo.sessionId ? { sessionId: convo.sessionId, token: convo.token } : {}),
       });
@@ -157,6 +189,7 @@ export default function Talk({ settings }: { settings: Settings }) {
       }
     } finally {
       setBusy(false);
+      setStreamingText('');
     }
   };
 
@@ -166,8 +199,31 @@ export default function Talk({ settings }: { settings: Settings }) {
     void dispatch(text, convo.messages);
   };
 
-  const startNew = () => { const fresh = newConversation(); setConvo(fresh); setDraft(''); setNotice(null); setConsentFor(null); setReportContext(null); setList(loadConversations()); };
-  const openConvo = (item: Conversation) => { setConvo(item); setDraft(''); setNotice(null); setConsentFor(null); };
+  const startNew = () => {
+    const fresh = newConversation();
+    setConvo(fresh);
+    setDraft('');
+    clearTalkDraft();
+    setNotice(null);
+    setConsentFor(null);
+    setReportContext(null);
+    setList(loadConversations());
+  };
+
+  const openConvo = (item: Conversation) => {
+    setConvo(item);
+    setNotice(null);
+    setConsentFor(null);
+  };
+
+  const removeConvo = (id: string) => {
+    if (!window.confirm(t('chat.confirmDelete'))) return;
+    const remaining = deleteConversation(id);
+    setList(remaining);
+    if (convo.id === id) {
+      setConvo(remaining[0] ?? newConversation());
+    }
+  };
 
   const pairs = useMemo(() => {
     const out: { user?: ChatMessage; reply?: ChatMessage; key: string }[] = [];
@@ -189,6 +245,35 @@ export default function Talk({ settings }: { settings: Settings }) {
   const tierIdFor = (message: ChatMessage): RiskTier | undefined => messageTierId(message);
   const replyText = (message: ChatMessage) => localizedMessageText(message, locale, t);
 
+  const filteredList = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(item =>
+      item.messages.some(msg => {
+        const content = msg.role === 'user' ? msg.text : localizedMessageText(msg, locale, t);
+        return content.toLowerCase().includes(q);
+      }),
+    );
+  }, [list, searchQuery, locale, t]);
+
+  const exportCurrent = (format: 'png' | 'md') => {
+    if (convo.messages.length === 0) return;
+    const opts = {
+      brand: locale === 'en' ? 'MindBridge · Letter' : '心桥 · MindBridge',
+      locale,
+      dark: settings.colorMode === 'dark',
+      dateLabel: stamp(convo.updatedAt),
+      userLabel: t('chat.outgoingLabel'),
+      replyLabel: t('chat.replyLabel'),
+      disclaimer: t('chat.exportDisclaimer'),
+      resolveText: (msg: ChatMessage) => (msg.role === 'user' ? msg.text : replyText(msg)),
+    };
+    if (format === 'png') downloadLetterPng(convo, opts);
+    else downloadLetterMarkdown(convo, opts);
+    setExportedTag(format);
+    setTimeout(() => setExportedTag(null), 2200);
+  };
+
   return (
     <div className="mb-page talk">
       <header className="mb-page-head">
@@ -202,22 +287,70 @@ export default function Talk({ settings }: { settings: Settings }) {
         <aside className="mb-talk-side">
           <button className="mb-secondary" onClick={startNew}><Plus size={15} />{t('chat.newChat')}</button>
           <h2>{t('chat.history')}</h2>
+          {list.length > 0 && (
+            <div className="mb-history-search">
+              <Search size={13} aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder={t('chat.searchPlaceholder')}
+                aria-label={t('chat.searchPlaceholder')}
+              />
+              {searchQuery && (
+                <button type="button" className="mb-history-search-clear" onClick={() => setSearchQuery('')} aria-label="Clear">
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+          )}
           <ul>
-            {list.map(item => (
-              <li key={item.id}>
-                <button className={item.id === convo.id ? 'active' : ''} onClick={() => openConvo(item)}>
-                  <b>{item.messages.find(message => message.role === 'user')?.text.slice(0, 18) || t('chat.emptyHistory')}</b>
+            {filteredList.map(item => (
+              <li key={item.id} className="mb-history-item">
+                <button className={`mb-history-open${item.id === convo.id ? ' active' : ''}`} onClick={() => openConvo(item)}>
+                  <b>{item.messages.find(message => message.role === 'user')?.text.slice(0, 16) || t('chat.emptyHistory')}</b>
                   <span>{stamp(item.updatedAt)} · {item.messages.length === 1
                     ? t('chat.messageCountOne', { count: formatNumber(item.messages.length) })
                     : t('chat.messageCount', { count: formatNumber(item.messages.length) })}</span>
                 </button>
+                <button
+                  type="button"
+                  className="mb-history-del"
+                  aria-label={t('chat.deleteChat')}
+                  title={t('chat.deleteChat')}
+                  onClick={() => removeConvo(item.id)}
+                >
+                  <Trash2 size={13} />
+                </button>
               </li>
             ))}
             {list.length === 0 && <li className="mb-none">{t('chat.noHistory')}</li>}
+            {list.length > 0 && filteredList.length === 0 && (
+              <li className="mb-none">{t('chat.searchEmpty', { q: searchQuery.trim() })}</li>
+            )}
           </ul>
         </aside>
 
         <div className="mb-talk-main">
+          {convo.messages.length > 0 && (
+            <div className="mb-thread-toolbar">
+              <span className="mb-micro">
+                {stamp(convo.updatedAt)} · {convo.messages.length === 1
+                  ? t('chat.messageCountOne', { count: formatNumber(convo.messages.length) })
+                  : t('chat.messageCount', { count: formatNumber(convo.messages.length) })}
+              </span>
+              <div className="mb-thread-toolbar-actions">
+                <button type="button" className="mb-secondary sm" onClick={() => exportCurrent('png')}>
+                  {exportedTag === 'png' ? <Check size={13} /> : <ImageDown size={13} />}
+                  {exportedTag === 'png' ? t('chat.exportedNotice') : t('chat.exportPng')}
+                </button>
+                <button type="button" className="mb-secondary sm" onClick={() => exportCurrent('md')}>
+                  {exportedTag === 'md' ? <Check size={13} /> : <FileText size={13} />}
+                  {exportedTag === 'md' ? t('chat.exportedNotice') : t('chat.exportMd')}
+                </button>
+              </div>
+            </div>
+          )}
           {pairs.length === 0 && !busy && (
             <div className="mb-thread-empty">
               <Feather size={22} />
@@ -268,7 +401,24 @@ export default function Talk({ settings }: { settings: Settings }) {
                 )}
               </article>
             ))}
-            {busy && <div className="mb-busy" role="status"><span className="mb-busy-dot" />{t('chat.waiting')}</div>}
+            {busy && streamingText && (
+              <article className="mb-pair">
+                <Letter
+                  theme={settings.paperTheme}
+                  greeting={t('chat.greetingReply')}
+                  label={t('chat.replyLabel')}
+                  serial={serial(Math.max(0, pairs.length - 1))}
+                  className="mb-letter-reply mb-letter-streaming"
+                  footer={{ left: t('chat.streaming'), right: '' }}
+                >
+                  <p className="mb-letter-text">
+                    {streamingText}
+                    <span className="mb-stream-caret" aria-hidden="true" />
+                  </p>
+                </Letter>
+              </article>
+            )}
+            {busy && !streamingText && <div className="mb-busy" role="status"><span className="mb-busy-dot" />{t('chat.waiting')}</div>}
             <div ref={endRef} />
           </div>
 
@@ -282,11 +432,24 @@ export default function Talk({ settings }: { settings: Settings }) {
                 </button>
               </div>
             )}
+
+            <div className="mb-talk-style-bar">
+              <span className="mb-micro">{t('chat.styleLabel')}</span>
+              <div className="mb-mode-toggle" role="group" aria-label={t('chat.styleLabel')}>
+                <button type="button" className={style === 'listen' ? 'active' : ''} aria-pressed={style === 'listen'} onClick={() => setStyle('listen')}>
+                  {t('chat.style.listen')}
+                </button>
+                <button type="button" className={style === 'clarify' ? 'active' : ''} aria-pressed={style === 'clarify'} onClick={() => setStyle('clarify')}>
+                  {t('chat.style.clarify')}
+                </button>
+              </div>
+            </div>
+
             <Letter
               theme={settings.paperTheme}
               greeting={t('chat.greetingDraft')}
               label={t('chat.draftLabel')}
-              serial={t('chat.localDraft')}
+              serial={draft.trim() ? t('chat.draftSaved') : t('chat.localDraft')}
               className="mb-letter-draft"
               ornament={false}
               footer={{ left: t('chat.charCount', { count: formatNumber(charCount(draft)), limit: formatNumber(LIMITS.maxInputChars) }), right: mode === 'live' ? t('chat.liveCompose') : t('chat.demoCompose') }}

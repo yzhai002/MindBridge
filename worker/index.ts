@@ -3,7 +3,7 @@ import personaZh from '../src/content/persona.json';
 import personaEn from '../src/content/persona.en.json';
 import channelsZh from '../src/content/channels.json';
 import channelsEn from '../src/content/channels.en.json';
-import { generateReply, resolveProvider, type ChatTurn, type LlmEnv } from './llm';
+import { generateReply, generateReplyStream, resolveProvider, type ChatTurn, type LlmEnv } from './llm';
 
 interface WorkerEnv extends LlmEnv {
   ASSETS?: { fetch(request: Request): Promise<Response> };
@@ -167,11 +167,26 @@ export default {
     }
 
     const basePrompt = locale === 'en' ? personaEn.systemPrompt : personaZh.systemPrompt;
+    const rawStyle = payload.style === 'clarify' ? 'clarify' : payload.style === 'listen' ? 'listen' : null;
+    const styleGuide = rawStyle === 'clarify'
+      ? (locale === 'en'
+        ? 'Preferred reply mode: gently help the user untangle their thoughts and offer at most one small, low-pressure concrete step they could try today.'
+        : '本次回信偏好：在先共情接住的基础上，温和帮对方理清一两条思绪，并最多给出 1 个低门槛、今天就能试的小行动。')
+      : rawStyle === 'listen'
+        ? (locale === 'en'
+          ? 'Preferred reply mode: listen warmly and reflect feelings without rushing into advice or action checklists.'
+          : '本次回信偏好：以安静倾听与共情接住为主，不急着给建议或列行动清单。')
+        : '';
     const rawContext = typeof payload.context === 'string' ? payload.context.trim() : '';
     const safeContext = rawContext ? Array.from(rawContext).slice(0, LIMITS.maxContextChars).join('') : '';
-    const systemPrompt = safeContext
-      ? `${basePrompt}\n\n${locale === 'en' ? 'Recent self-check context shared by the user:' : '用户刚刚分享的最近一次自评摘要：'}\n${safeContext}`
-      : basePrompt;
+    const promptParts = [
+      basePrompt,
+      styleGuide,
+      safeContext
+        ? `${locale === 'en' ? 'Recent self-check context shared by the user:' : '用户刚刚分享的最近一次自评摘要：'}\n${safeContext}`
+        : '',
+    ].filter(Boolean);
+    const systemPrompt = promptParts.join('\n\n');
 
     const messages: ChatTurn[] = [
       { role: 'system', content: systemPrompt },
@@ -182,6 +197,39 @@ export default {
       { role: 'user', content: text },
     ];
 
+    const sessionId =
+      typeof payload.sessionId === 'string' && payload.sessionId
+        ? payload.sessionId
+        : `cf_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
+    const token = typeof payload.token === 'string' && payload.token ? payload.token : '';
+    const wantsStream = payload.stream === true;
+
+    if (wantsStream) {
+      try {
+        const { stream } = await generateReplyStream(env, messages, {
+          maxReplyChars: LIMITS.maxReplyChars,
+          sessionId,
+          token,
+          locale,
+          timeoutMs: 25_000,
+        });
+        return new Response(stream, {
+          status: 200,
+          headers: {
+            'content-type': 'text/event-stream; charset=utf-8',
+            'cache-control': 'no-cache, no-store',
+            'x-accel-buffering': 'no',
+          },
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'ai_service_unavailable';
+        const code = ['ai_rate_limited', 'ai_access_denied', 'ai_response_invalid', 'ai_not_configured'].includes(msg)
+          ? msg
+          : 'ai_service_unavailable';
+        return json({ ok: false, unknown: true, code, locale });
+      }
+    }
+
     try {
       const result = await generateReply(env, messages, 20_000);
       const reply = clampReply(result.text);
@@ -190,8 +238,8 @@ export default {
         source: 'model',
         provider: result.provider,
         reply,
-        sessionId: typeof payload.sessionId === 'string' && payload.sessionId ? payload.sessionId : `cf_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`,
-        token: typeof payload.token === 'string' && payload.token ? payload.token : '',
+        sessionId,
+        token,
         locale,
       });
     } catch (err) {

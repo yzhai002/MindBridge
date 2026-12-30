@@ -1,8 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useCopy, useContent, useI18n } from '../lib/i18n';
 import { computeMetrics, type Metric } from '../lib/metrics';
-import { clearAll, exportAll, storageAvailable } from '../lib/store';
-import { Download, Trash2, Database } from 'lucide-react';
+import { MoodCalendar } from '../components/MoodCalendar';
+import {
+  clearAll,
+  deleteCheckin,
+  exportAll,
+  importAll,
+  loadCheckins,
+  loadEvents,
+  loadReports,
+  storageAvailable,
+  type MoodCheckin,
+} from '../lib/store';
+import { ArrowRight, Database, Download, Trash2, Upload, X } from 'lucide-react';
+
+type BoardNotice =
+  | { kind: 'exported' | 'cleared' | 'importError' }
+  | { kind: 'imported'; counts: { reports: number; conversations: number; checkins: number } }
+  | null;
 
 export default function Board() {
   const copy = useCopy();
@@ -10,10 +26,16 @@ export default function Board() {
   const rules = useContent<{ referral: { trigger: number } }>('rules');
   const { locale, t, formatDate, formatNumber } = useI18n();
   const [seed, setSeed] = useState(0);
-  const [notice, setNotice] = useState<'exported' | 'cleared' | ''>('');
-  const m = computeMetrics();
+  const [notice, setNotice] = useState<BoardNotice>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const refresh = () => { setSeed(s => s + 1); setNotice(''); };
+  const m = computeMetrics();
+  const checkins: MoodCheckin[] = loadCheckins();
+  const reports = loadReports();
+  const events = loadEvents();
+  const hasAny = m.hasData || checkins.length > 0;
+
+  const refresh = () => { setSeed(s => s + 1); setNotice(null); };
   const download = () => {
     const blob = new Blob([exportAll(locale)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -22,13 +44,37 @@ export default function Board() {
     a.download = `mindbridge-local-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setNotice('exported');
+    setNotice({ kind: 'exported' });
   };
+
+  const handleImportFile = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = importAll(text);
+      if (result.ok && result.counts) {
+        setSeed(s => s + 1);
+        setNotice({ kind: 'imported', counts: result.counts });
+      } else {
+        setNotice({ kind: 'importError' });
+      }
+    } catch {
+      setNotice({ kind: 'importError' });
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
   const wipe = () => {
     if (!window.confirm(t('board.confirmClear'))) return;
     clearAll();
-    setNotice('cleared');
-    refresh();
+    setNotice({ kind: 'cleared' });
+    setSeed(s => s + 1);
+  };
+
+  const removeCheckin = (id: string) => {
+    deleteCheckin(id);
+    setSeed(s => s + 1);
   };
 
   const funnelMax = Math.max(1, ...m.funnel.map(f => f.n));
@@ -54,9 +100,47 @@ export default function Board() {
 
       {!storageAvailable && <p className="mb-alert">{t('board.storageUnavailable')}</p>}
 
-      {!m.hasData ? (
+      <MoodCalendar checkins={checkins} reports={reports} events={events} />
+
+      {checkins.length > 0 && (
+        <section className="mb-card">
+          <div className="mb-board-card-head">
+            <div>
+              <h2>{t('board.checkins.title')}</h2>
+              <p className="mb-micro">{t('board.checkins.description', { count: formatNumber(Math.min(14, checkins.length)) })}</p>
+            </div>
+            <a className="mb-ghost" href="#/">{t('board.checkins.goCheckin')}<ArrowRight size={13} /></a>
+          </div>
+          <ul className="mb-checkin-wall">
+            {checkins.slice(0, 14).map(item => (
+              <li key={item.id} className={`mb-checkin-tile mood-${item.mood}`}>
+                <div className="mb-checkin-tile-top">
+                  <span className="mb-checkin-mood">
+                    <i className={`mb-mood-dot mood-${item.mood}`} aria-hidden="true" />
+                    <b>{t(`home.checkin.moods.${item.mood}`)}</b>
+                  </span>
+                  <span className="mb-checkin-date">
+                    {formatDate(item.at, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                  <button
+                    type="button"
+                    className="mb-checkin-del"
+                    aria-label={t('board.checkins.delete')}
+                    onClick={() => removeCheckin(item.id)}
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+                {item.note && <p className="mb-checkin-tile-note">{item.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!hasAny ? (
         <div className="mb-empty"><Database size={22} /><p>{copy.board.empty}</p><a className="mb-primary" href="#/assess">{t('board.assess')}</a></div>
-      ) : (
+      ) : m.hasData ? (
         <>
           <section className="mb-kpis">
             {m.metrics.map(metric => (
@@ -126,17 +210,35 @@ export default function Board() {
             </div>
           </section>
         </>
-      )}
+      ) : null}
 
       <section className="mb-card actions">
         <h2>{t('board.management.title')}</h2>
         <p className="mb-micro">{t('board.management.description')}</p>
         <div className="mb-actions">
           <button className="mb-secondary" onClick={download}><Download size={15} />{t('board.management.export')}</button>
+          <button className="mb-secondary" onClick={() => fileInputRef.current?.click()}><Upload size={15} />{t('board.management.import')}</button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={e => void handleImportFile(e.target.files?.[0])}
+          />
           <button className="mb-danger" onClick={wipe}><Trash2 size={15} />{copy.board.reset}</button>
           <button className="mb-ghost" onClick={refresh}>{t('board.management.refresh')}</button>
         </div>
-        {notice && <p className="mb-ok">{t(`board.notice.${notice}`)}</p>}
+        {notice && (
+          <p className={notice.kind === 'importError' ? 'mb-warn' : 'mb-ok'} role="status">
+            {notice.kind === 'imported'
+              ? t('board.notice.imported', {
+                reports: formatNumber(notice.counts.reports),
+                conversations: formatNumber(notice.counts.conversations),
+                checkins: formatNumber(notice.counts.checkins),
+              })
+              : t(`board.notice.${notice.kind}`)}
+          </p>
+        )}
       </section>
 
       <p className="mb-demo-note">{copy.about.demo}</p>

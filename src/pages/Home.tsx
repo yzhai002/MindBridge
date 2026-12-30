@@ -1,12 +1,18 @@
+import { useState } from 'react';
 import { useContent, useCopy, useI18n } from '../lib/i18n';
 import { localizedMessageText } from '../lib/guardrails';
 import {
+  addCheckin,
   latestReport,
   latestReportForCategory,
   loadAssessDraft,
+  loadCheckins,
   loadConversations,
+  type MoodCheckin,
+  type MoodId,
 } from '../lib/store';
 import { categoryMissingCount, type AssessmentBank } from '../lib/scoring';
+import { BreatheModal } from '../components/BreatheModal';
 import {
   ArrowRight,
   Check,
@@ -18,6 +24,7 @@ import {
   Moon,
   Sparkles,
   Users,
+  Wind,
   Zap,
 } from 'lucide-react';
 
@@ -28,6 +35,7 @@ const CAT_ICONS: Record<string, typeof Heart> = {
   'focus-growth': Zap,
 };
 
+const MOODS: MoodId[] = ['calm', 'charged', 'tired', 'tense', 'low'];
 const TRUST_ICONS = [Lock, Compass, HeartHandshake];
 
 export default function Home() {
@@ -40,7 +48,23 @@ export default function Home() {
   const lastMessage = lastChat?.messages[lastChat.messages.length - 1];
   const fmtDate = (iso: string) => (iso ? formatDate(iso, { month: 'short', day: 'numeric' }) : '');
 
+  const [checkins, setCheckins] = useState<MoodCheckin[]>(() => loadCheckins());
+  const [pickedMood, setPickedMood] = useState<MoodId | null>(null);
+  const [moodNote, setMoodNote] = useState('');
+  const [justSaved, setJustSaved] = useState(false);
+  const [breatheOpen, setBreatheOpen] = useState(false);
+
   const secondarySteps = copy.home.steps.filter(step => step.id !== 'assess');
+
+  const saveMood = () => {
+    if (!pickedMood) return;
+    addCheckin(pickedMood, moodNote);
+    setCheckins(loadCheckins());
+    setPickedMood(null);
+    setMoodNote('');
+    setJustSaved(true);
+    window.setTimeout(() => setJustSaved(false), 2600);
+  };
 
   return (
     <div className="mb-page home">
@@ -141,6 +165,87 @@ export default function Home() {
         </article>
       </section>
 
+      <section className="mb-checkin-bar" aria-label={t('home.checkin.title')}>
+        <div className="mb-checkin-head">
+          <div>
+            <span className="mb-checkin-badge">{t('home.checkin.badge')}</span>
+            <h2>{t('home.checkin.title')}</h2>
+            <p>{t('home.checkin.subtitle')}</p>
+          </div>
+          <button type="button" className="mb-breathe-trigger" onClick={() => setBreatheOpen(true)}>
+            <Wind size={15} />
+            <span>{t('home.breathe.trigger')}</span>
+          </button>
+        </div>
+
+        <div className="mb-mood-row" role="group" aria-label={t('home.checkin.title')}>
+          {MOODS.map(mood => (
+            <button
+              key={mood}
+              type="button"
+              className={`mb-mood-pill mood-${mood}${pickedMood === mood ? ' active' : ''}`}
+              aria-pressed={pickedMood === mood}
+              onClick={() => {
+                setPickedMood(prev => (prev === mood ? null : mood));
+                setJustSaved(false);
+              }}
+            >
+              <i className={`mb-mood-dot mood-${mood}`} aria-hidden="true" />
+              <span>{t(`home.checkin.moods.${mood}`)}</span>
+            </button>
+          ))}
+        </div>
+
+        {pickedMood && (
+          <form
+            className="mb-checkin-note"
+            onSubmit={e => {
+              e.preventDefault();
+              saveMood();
+            }}
+          >
+            <input
+              type="text"
+              maxLength={120}
+              value={moodNote}
+              placeholder={t('home.checkin.placeholder')}
+              onChange={e => setMoodNote(e.target.value)}
+            />
+            <button type="submit" className="mb-primary">
+              <Check size={14} />
+              {t('home.checkin.save')}
+            </button>
+          </form>
+        )}
+
+        {(justSaved || checkins.length > 0) && (
+          <div className="mb-checkin-foot">
+            {justSaved ? (
+              <span className="mb-ok"><Check size={14} />{t('home.checkin.saved')}</span>
+            ) : (
+              <div className="mb-mood-trail">
+                <span>{t('home.checkin.recent', { count: formatNumber(Math.min(7, checkins.length)) })}</span>
+                <div>
+                  {checkins.slice(0, 7).reverse().map(item => (
+                    <i
+                      key={item.id}
+                      className={`mb-mood-dot mood-${item.mood}`}
+                      title={`${fmtDate(item.at)} · ${t(`home.checkin.moods.${item.mood}`)}${item.note ? `：${item.note}` : ''}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+            {checkins.length > 0 && (
+              <a className="mb-bento-link" href="#/board">
+                {t('home.checkin.viewBoard')}
+                <ArrowRight size={13} />
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+
       {lastChat && lastChat.messages.length > 0 && (
         <a className="mb-resume-strip" href="#/talk">
           <div className="mb-resume-info">
@@ -188,6 +293,8 @@ export default function Home() {
           );
         })}
       </section>
+
+      <BreatheModal open={breatheOpen} onOpenChange={setBreatheOpen} />
     </div>
   );
 }

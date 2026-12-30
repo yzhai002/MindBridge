@@ -33,12 +33,44 @@
       },
       "management": {
         "title": "数据管理",
-        "description": "所有记录都只存在这台浏览器里。导出为可读 JSON，清空则立即删除，平台侧没有任何副本。",
+        "description": "所有记录都只存在这台浏览器里。你可以导出可读 JSON 备份、随时导入恢复，或一键清空。",
         "export": "导出本机数据",
+        "import": "导入备份恢复",
         "refresh": "重新统计"
+      },
+      "checkins": {
+        "title": "最近心情打卡",
+        "description": "来自首页的 10 秒心情记录（最近 {count} 条，仅存在当前浏览器）。",
+        "goCheckin": "去首页打个卡",
+        "delete": "删除这条打卡"
+      },
+      "calendar": {
+        "title": "近 28 天情绪日历",
+        "subtitle": "最近 28 天里有 {active} / {total} 天留下了觉察记录。点任意日期可查看当天详情。",
+        "genSummary": "生成本周小结",
+        "hideSummary": "收起本周小结",
+        "reportBadge": "{n} 份自评",
+        "reportLegend": "含自评",
+        "dayEmpty": "这一天没有留下记录，休息也没关系。",
+        "dayReports": "当天完成了 {count} 份专题自评。",
+        "weeklyTitle": "过去 7 天 · 本周小结",
+        "weeklySub": "基于你本机最近 7 天的打卡、测评、写信与呼吸记录自动整理",
+        "copy": "复制小结",
+        "copied": "已复制",
+        "noneMood": "暂无打卡",
+        "statCheckins": "心情打卡",
+        "statTopMood": "最常出现",
+        "statReports": "完成自评",
+        "statCare": "写信 / 呼吸",
+        "reflectionGentle": "这周紧绷、疲惫或低落的时刻多了一些。你愿意停下来记下它们，本身就已经在照顾自己了——下周把步子放慢半拍，优先睡个好觉。",
+        "reflectionSteady": "这周整体节奏比较稳，平静和有电的时刻占了上风。留心一下是什么小事帮到了你，把它们留作以后状态下滑时的缓冲垫。",
+        "reflectionActive": "这周你持续在做自我觉察和梳理，每一次停下来看看自己的位置，都是在替情绪留出口。",
+        "reflectionQuiet": "过去 7 天比较安静，还没有新的记录。随时可以回首页点一个 10 秒心情，或者花 1 分钟做一次 4–4–6 呼吸。"
       },
       "notice": {
         "exported": "已导出本机记录文件。",
+        "imported": "备份已恢复：{reports} 份报告 · {conversations} 封信 · {checkins} 条心情打卡。",
+        "importError": "无法识别这个备份文件，请选择由心桥导出的 JSON 文件。",
         "cleared": "本机数据已清空。"
       },
       "confirmClear": "将删除这台浏览器上的全部测评记录、信件与行为计数，且无法恢复。确定吗？",
@@ -104,12 +136,44 @@
       },
       "management": {
         "title": "Data management",
-        "description": "All records stay in this browser. Export them as readable JSON or clear them immediately; the platform keeps no copy.",
-        "export": "Export data from this device",
+        "description": "All records stay in this browser. Export a readable JSON backup, restore it anytime, or clear everything in one click.",
+        "export": "Export backup",
+        "import": "Import & restore",
         "refresh": "Recalculate"
       },
+      "checkins": {
+        "title": "Recent mood check-ins",
+        "description": "Your 10-second check-ins from Home (latest {count} entries, stored locally).",
+        "goCheckin": "Check in on Home",
+        "delete": "Delete check-in"
+      },
+      "calendar": {
+        "title": "28-day mood calendar",
+        "subtitle": "{active} of the last {total} days have a check-in or self-check. Tap any day for details.",
+        "genSummary": "Weekly reflection",
+        "hideSummary": "Hide reflection",
+        "reportBadge": "{n} check-in(s)",
+        "reportLegend": "Self-check",
+        "dayEmpty": "No entries logged on this day — resting counts too.",
+        "dayReports": "Completed {count} topic self-check(s) on this day.",
+        "weeklyTitle": "Past 7 days · Weekly reflection",
+        "weeklySub": "Compiled locally from your recent check-ins, self-checks, letters, and breathing pauses",
+        "copy": "Copy summary",
+        "copied": "Copied",
+        "noneMood": "None yet",
+        "statCheckins": "Check-ins",
+        "statTopMood": "Most common",
+        "statReports": "Self-checks",
+        "statCare": "Letters / Breathe",
+        "reflectionGentle": "This week carried more tense, tired, or low moments. Pausing to notice them already counts as caring for yourself—consider easing the pace and protecting sleep next week.",
+        "reflectionSteady": "Your rhythm looked fairly steady this week, with calmer or charged moments leading the way. Notice which small habits helped so you can lean on them later.",
+        "reflectionActive": "You kept checking in and making space to sort through your thoughts this week—each small pause gives feelings room to breathe.",
+        "reflectionQuiet": "The past 7 days have been quiet. Whenever you feel like it, drop a 10-second mood check-in on Home or take a 1-minute breathing pause."
+      },
       "notice": {
-        "exported": "The local records file has been exported.",
+        "exported": "The local backup file has been exported.",
+        "imported": "Backup restored: {reports} reports · {conversations} letters · {checkins} check-ins.",
+        "importError": "Could not read that file. Please choose a valid MindBridge JSON backup.",
         "cleared": "Local data has been cleared."
       },
       "confirmClear": "This will permanently delete all assessments, letters and activity counts in this browser. Are you sure?",

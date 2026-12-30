@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Feather, Settings2, Check, Home as HomeIcon, Compass, Mail, Users, Moon, Sun } from 'lucide-react';
+import { Feather, Settings2, Check, Home as HomeIcon, Compass, Mail, Users, BarChart3, Moon, Sun, Smartphone } from 'lucide-react';
 import { THEMES, themeFor } from './config';
 import { CrisisTrigger } from './components/Crisis';
 import { loadSettings, saveSettings, type ColorMode, type Language, type Settings } from './lib/store';
@@ -29,6 +29,16 @@ const SECONDARY_NAV: { route: Route; labelKey: string; hash: string }[] = [
   { route: 'about', labelKey: 'nav.about', hash: '#/about' },
 ];
 
+const MOBILE_NAV: { route: Route; labelKey: string; hash: string; icon: typeof HomeIcon }[] = [
+  ...PRIMARY_NAV,
+  { route: 'board', labelKey: 'nav.board', hash: '#/board', icon: BarChart3 },
+];
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 const routeFromHash = (): Route => {
   const raw = location.hash.replace(/^#\/?/, '').split('?')[0];
   if (!raw) return 'home';
@@ -39,6 +49,7 @@ export default function App() {
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [menu, setMenu] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const gearRef = useRef<HTMLButtonElement>(null);
   const { locale, setLanguage, t } = useI18n();
@@ -73,6 +84,27 @@ export default function App() {
     media.addEventListener('change', sync);
     return () => media.removeEventListener('change', sync);
   }, []);
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  const triggerInstall = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const res = await installPrompt.userChoice;
+    if (res.outcome === 'accepted') setInstallPrompt(null);
+  };
 
   useEffect(() => {
     if (!menu) return;
@@ -191,6 +223,11 @@ export default function App() {
                     <span>{t('settings.paper')}</span>
                     <div>{THEMES.map(item => <button key={item.id} type="button" className={`mb-swatch swatch-${item.id}${settings.paperTheme === item.id ? ' active' : ''}`} aria-label={`${t('settings.usePaper')} ${t(`themes.${item.id}`)}`} title={t(`themes.${item.id}`)} aria-pressed={settings.paperTheme === item.id} onClick={() => setSettings({ ...settings, paperTheme: item.id })} />)}</div>
                   </div>
+                  {installPrompt && (
+                    <button type="button" className="mb-secondary mb-install-btn" onClick={() => void triggerInstall()}>
+                      <Smartphone size={14} />{t('settings.installApp')}
+                    </button>
+                  )}
                   <p>{t('settings.note')}</p>
                   <button type="button" className="mb-close" onClick={() => { setMenu(false); gearRef.current?.focus(); }}><Check size={14} />{t('settings.done')}</button>
                 </div>
@@ -216,7 +253,7 @@ export default function App() {
       </footer>
 
       <nav className="mb-mobile-nav" aria-label={t('nav.label')}>
-        {PRIMARY_NAV.map(item => {
+        {MOBILE_NAV.map(item => {
           const Icon = item.icon;
           return (
             <a key={item.route} href={item.hash} className={isActive(item.route) ? 'active' : ''}>

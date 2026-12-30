@@ -37,7 +37,41 @@
         "chat": "上次写给小桥的信",
         "messageCount": "{count} 条对话"
       },
-      "principlesLabel": "隐私与边界"
+      "principlesLabel": "隐私与边界",
+      "checkin": {
+        "badge": "10 秒心情打卡",
+        "title": "此刻感觉怎么样？",
+        "subtitle": "随手点一个状态，留下今天的一小块心情色块（仅存本机）",
+        "placeholder": "可选：用一句话记下此刻（最多 120 字）",
+        "save": "记下来",
+        "saved": "已记入本机足迹",
+        "recent": "最近 {count} 次打卡",
+        "viewBoard": "去足迹看全部",
+        "moods": {
+          "calm": "平静稳当",
+          "charged": "有劲头",
+          "tired": "有点累",
+          "tense": "紧绷焦虑",
+          "low": "有点低落"
+        }
+      },
+      "breathe": {
+        "trigger": "1 分钟呼吸暂停",
+        "title": "4–4–6 节律呼吸暂停",
+        "subtitle": "吸气 4 秒 → 屏息 4 秒 → 慢呼气 6 秒，共 4 轮（约 56 秒）。帮神经系统慢慢降速。",
+        "ready": "准备好了吗？",
+        "inhale": "慢慢吸气",
+        "hold": "轻轻停住",
+        "exhale": "缓缓吐气",
+        "doneTitle": "完成 4 轮呼吸",
+        "doneBody": "肩膀是不是松了一点点？现在可以继续去「看见自己」，或直接休息一会儿。",
+        "start": "开始呼吸",
+        "pause": "暂停",
+        "resume": "继续",
+        "restart": "再来一轮",
+        "cycle": "第 {current} / {total} 轮",
+        "close": "关闭"
+      }
     }
   },
   "en": {
@@ -78,7 +112,41 @@
         "chat": "Recent letter to Xiaoqiao",
         "messageCount": "{count} notes"
       },
-      "principlesLabel": "Privacy & boundaries"
+      "principlesLabel": "Privacy & boundaries",
+      "checkin": {
+        "badge": "10-sec check-in",
+        "title": "How are you feeling right now?",
+        "subtitle": "Tap a mood to drop a tiny color tile into your local log",
+        "placeholder": "Optional: one short line about right now (max 120 chars)",
+        "save": "Save check-in",
+        "saved": "Saved locally",
+        "recent": "Last {count} check-ins",
+        "viewBoard": "View all in Activity",
+        "moods": {
+          "calm": "Calm",
+          "charged": "Energized",
+          "tired": "A bit tired",
+          "tense": "Tense",
+          "low": "Feeling low"
+        }
+      },
+      "breathe": {
+        "trigger": "1-min breathing pause",
+        "title": "4–4–6 Paced Breathing",
+        "subtitle": "Inhale 4s → Hold 4s → Slow exhale 6s, 4 gentle cycles (~56s) to let your nervous system unwind.",
+        "ready": "Ready when you are",
+        "inhale": "Inhale slowly",
+        "hold": "Hold gently",
+        "exhale": "Exhale long",
+        "doneTitle": "4 cycles complete",
+        "doneBody": "Notice if your shoulders dropped a little. Take a moment, or head into Notice Yourself whenever you're ready.",
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Resume",
+        "restart": "Do another round",
+        "cycle": "Cycle {current} / {total}",
+        "close": "Close"
+      }
     }
   }
 }

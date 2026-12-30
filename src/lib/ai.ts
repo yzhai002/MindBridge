@@ -1,7 +1,7 @@
 import persona from '../content/persona.json';
 import chat from '../content/locales/chat.json';
 import { guardrailsFor, LIMITS, type RiskTier } from './guardrails';
-import type { Language } from './store';
+import type { Language, TalkStyle } from './store';
 
 const ENDPOINT = '/functions/v1/app';
 
@@ -66,6 +66,8 @@ export async function sendTurn(input: {
   token?: string;
   locale?: Language;
   context?: string;
+  style?: TalkStyle;
+  onDelta?: (partialText: string) => void;
 }): Promise<TurnResult> {
   const locale = input.locale ?? 'zh';
   const count = Array.from(input.text).length;
@@ -77,19 +79,25 @@ export async function sendTurn(input: {
   if (mode !== 'live') {
     return { kind: 'unknown', copy: '', code: mode === 'unconfigured' ? 'ai_not_configured' : 'service_unreachable' };
   }
+  const wantsStream = typeof input.onDelta === 'function';
   const body = {
     text: input.text,
     history: input.history.slice(-LIMITS.maxHistoryTurns),
     locale,
+    ...(wantsStream ? { stream: true } : {}),
     ...(input.sessionId ? { sessionId: input.sessionId } : {}),
     ...(input.token ? { token: input.token } : {}),
     ...(input.context ? { context: input.context } : {}),
+    ...(input.style ? { style: input.style } : {}),
   };
   try {
     const res = await fetch(`${ENDPOINT}?action=reply`, {
       method: 'POST',
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: wantsStream ? 'text/event-stream, application/json' : 'application/json',
+      },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(60_000),
     });
@@ -100,6 +108,69 @@ export async function sendTurn(input: {
     if (res.status === 429) return { kind: 'unknown', copy: errorCopy(locale, 'rateLimited'), copyKey: 'chat.error.rateLimited', code: 'ai_rate_limited' };
     if (res.status === 403) return { kind: 'unknown', copy: errorCopy(locale, 'conversationForbidden'), copyKey: 'chat.error.conversationForbidden', code: 'conversation_forbidden' };
     if (!res.ok) return { kind: 'unknown', copy: errorCopy(locale, 'aiServiceUnavailable'), copyKey: 'chat.error.aiServiceUnavailable', code: 'ai_service_unavailable' };
+
+    const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+    if (contentType.includes('text/event-stream') && res.body) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let partial = '';
+      let donePayload: Record<string, unknown> | null = null;
+      let errCode = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() ?? '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith('data:')) continue;
+          const raw = line.slice(5).trim();
+          if (!raw || raw === '[DONE]') continue;
+          try {
+            const evt = JSON.parse(raw) as Record<string, unknown>;
+            if (evt.type === 'delta' && typeof evt.text === 'string') {
+              partial += evt.text;
+              input.onDelta?.(partial);
+            } else if (evt.type === 'done') {
+              donePayload = evt;
+            } else if (evt.type === 'error' && typeof evt.code === 'string') {
+              errCode = evt.code;
+            }
+          } catch {
+            // ignore malformed frame
+          }
+        }
+      }
+
+      if (donePayload && typeof donePayload.reply === 'string' && donePayload.reply.trim()) {
+        const text = donePayload.reply.slice(0, LIMITS.maxReplyChars);
+        return {
+          kind: 'reply',
+          text,
+          sessionId: String(donePayload.sessionId || ''),
+          token: String(donePayload.token || ''),
+          source: 'model',
+          replyLocale: donePayload.locale === 'en' ? 'en' : donePayload.locale === 'zh' ? 'zh' : locale,
+        };
+      }
+      if (partial.trim()) {
+        return {
+          kind: 'reply',
+          text: partial.trim().slice(0, LIMITS.maxReplyChars),
+          sessionId: input.sessionId ?? '',
+          token: input.token ?? '',
+          source: 'model',
+          replyLocale: locale,
+        };
+      }
+      const code = errCode || 'ai_response_invalid';
+      const key = errorKeyForCode(code);
+      return { kind: 'unknown', copy: errorCopy(locale, key), copyKey: `chat.error.${key}`, code };
+    }
+
     const data = await res.json();
     if (data?.blocked === true) {
       const tier = String(data.tier || '') as RiskTier;
